@@ -122,8 +122,6 @@ After installation, the skill files will be available at:
    ```bash
    mv UniDesign ~/.agents/skills/
    ```
-```
-
 ---
 
 # Thank you For Visiting and Installing the Skill.
