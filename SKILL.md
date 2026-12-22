@@ -88,16 +88,36 @@ Follow this sequence for design tasks. For small or familiar tasks, skip steps t
 - Before nitpicking visual details, confirm that task clarity, accessibility, and responsive behavior are sound.
 - Output: revised design artifacts and a short critique summary.
 
-### 11. Implementation or handoff (if requested)
+### 11. Implementation decision and continuation
+
+**Before proceeding, the agent must ask the user:**
+
+> "Do you want to continue developing the UI according to the produced artifact? Respond with yes/no. If yes, confirm the technology stack or let me select one based on the evaluation checklist."
+
+- **If user says No**: Stop here. Confirm whether to revise the artifact, pause, or terminate. Do not auto-proceed.
+- **If user says Yes**: Proceed to the technology evaluation and implementation handoff below.
+
+### 11.1 Technology evaluation (if user approves continuation)
+
+Run the technology evaluation checklist (see references/code-principles.md). Document the stack justification in one paragraph, referencing at least 2 criteria (project requirements, team expertise, performance needs, scalability, ecosystem, budget/timeline).
+
+Output: Selected stack with justification.
+
+### 11.2 Implementation handoff (if user approves continuation and stack is selected)
+
 - Provide design specifications: type scales, color values, spacing, component dimensions, interaction states, and motion notes.
-- Offer assets at multiple resolutions if needed. Group by component or screen.
+- Reference the code writing principles from references/code-principles.md — ensure every code decision traces back to the approved design artifact.
+- Stack-specific setup: project scaffolding (Vite, Create React App, Svelte template, etc.), component boilerplate, CSS architecture setup (BEM, CSS Modules, Tailwind config), state management starter.
+- Provide a minimal working example of the primary component(s) to validate the stack and design translation.
 - If the project uses a design system, reference existing tokens and document any new ones.
-- Output: handoff document or implementation specs.
+- Output: Implementation start kit with specs, stack justification, and minimal running example.
 
 ### 12. Final quality check
-- Confirm all prior steps are complete. Verify that the deliverable matches the user's request (visual concept, wireframe, spec, etc.).
+
+- Confirm all prior steps are complete. Verify that the deliverable matches the user's request (visual concept, wireframe, spec, implementation start kit, etc.).
 - Check for contradictory assumptions, unlabeled placeholders, or invented content.
-- Output: final design artifact and confirmation it meets the request.
+- Verify that code follows the code writing principles (references/code-principles.md) — especially accessibility, responsive behavior, motion, and state management.
+- Output: final design artifact and confirmation it meets the request, or implementation start kit ready for development.
 
 ## Using the reference files
 
@@ -108,6 +128,8 @@ Each reference file in `references/` contains detailed guidance on a specific to
 - `references/interaction-and-motion.md` – Interaction states, motion policy, reduced-motion, and animation decisions.
 - `references/responsive-layouts.md` – Responsive grid strategies, breakpoints, and reflow patterns.
 - `references/design-systems-and-components.md` – Component consistency, adapting from design systems, and building new components.
+- `references/code-principles.md` – Code writing principles, stack selection, and implementation handoff guidance.
+- `references/design-critique-checklist.md` – The prioritized design-review checklist.
 - `references/design-critique-checklist.md` – The prioritized design-review checklist.
 - `references/quality-assurance.md` – Final quality checks and sign-off criteria.
 
@@ -115,6 +137,7 @@ Each reference file in `references/` contains detailed guidance on a specific to
 
 - `templates/design-brief.md` – Template for capturing project brief and constraints.
 - `templates/design-review.md` – Template for structured design reviews.
+- `templates/continuation-decision.md` – Template for deciding whether to continue UI development after design critique. Includes yes/no decision, stack confirmation, and code principles agreement.
 
 ## Installation
 
