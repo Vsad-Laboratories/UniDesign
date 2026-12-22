@@ -122,17 +122,8 @@ After installation, the skill files will be available at:
    ```bash
    mv UniDesign ~/.agents/skills/
    ```
-
-## Invocation Examples
-
-```text
-Use this skill to design a new UI for a fintech dashboard, adapting patterns to financial regulations and analyst workflows.
 ```
 
-```text
-Use this skill to critique an existing e-commerce product page, focusing on task clarity, accessibility, and responsive behavior.
-```
+---
 
-```text
-Use this skill to plan a website structure for a nonprofit, defining information architecture and success criteria for donor conversion.
-```
+# Thank you For Visiting and Installing the Skill.
