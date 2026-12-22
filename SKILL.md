@@ -30,6 +30,9 @@ structure, or produce design artifacts (briefs, specs, reviews, assets) for any 
 - **Test <topic> entry point** — when a user says "Test <topic>" with any topic, the agent builds a complete,
   perfect website example for that topic: brief → 3 variants → gate checks → asset generation → implementation
   handoff → a single-file, runnable HTML example.
+- **User-provided specification entry point** — when the user mentions the skill and gives their own detailed
+  instructions, spec, or existing work, the agent designs it professionally under this skill, treating the user's
+  input as the authoritative brief while still running every gate check.
 
 
 **Core philosophy:** Understand the product, users, content, and constraints before choosing a visual direction. Adapt
@@ -54,6 +57,7 @@ These rules are codified. The agent checks each before moving to the next phase.
 | R8 | **Gate before implementation.** The user must explicitly approve continuation and stack before any code is generated. |
 | R9 | **Motion is optional and purposeful.** Motion must have a purpose, honor `prefers-reduced-motion`, and never be required to understand the interface. |
 | R10 | **One variant is not enough.** Produce exactly 3 distinct visual variants for new designs; the user picks one to refine. |
+| R11 | **User specification is the source of truth.** When the user provides their own detailed spec, instructions, or work, treat it as the authoritative brief. Do not override user intent with skill defaults; still run every gate check (G2–G8) on the resulting design.
 
 ## Agent teaching guide (how to work)
 
@@ -208,6 +212,19 @@ When the user says "Test <topic>" with any topic (e.g., "Test a local bakery ord
 
 Output: the single-file HTML example plus the asset bundle (tokens, icons, palette, specs). The example must open and render correctly with no external dependencies.
 
+## User-provided specification entry point — design from your own instructions
+
+When the user mentions the skill and provides their own detailed specification, prompt, instructions, or existing work (e.g., a feature description, a rough spec, a requirements doc, or an existing design to refine), the agent designs it professionally under this skill:
+
+1. **Treat the user's input as the authoritative brief.** Restate the user's goal, audience, primary task, and constraints in your own words (Phase 1). Label anything the user did not specify as an assumption (R6).
+2. **Honor the user's intent first.** Do not override the user's stated preferences, required features, or constraints with skill defaults. Where the user is underspecified, propose sensible defaults and flag them as assumptions for the user to confirm.
+3. **Run the full adaptive workflow** (Phases 1–10): audience/task → information architecture → 3 visual variants → gate checks → variant picker → user decision → asset generation → implementation handoff → local dev/deploy.
+4. **Generate exactly 3 variants** (rule R10) unless the user explicitly asks for a single design. Present the variant picker (Phase 7).
+5. **Run all gate checks** G2–G8 regardless of how detailed the user's spec was — a detailed spec does not waive accessibility, responsive, or clarity requirements.
+6. **Preserve consistency across revisions.** If the user requests changes, revise the chosen variant while keeping the design system (tokens, components, spacing) consistent; document what changed and why.
+
+Output: design brief restated from the user's spec, 3 variants with rationale, gate-passed chosen variant, asset bundle (tokens, icons, palette, specs), and a runnable HTML example or implementation handoff per the user's decision.
+
 ## Using the reference files
 
 - `references/gate-checklist.md` — Codified phase gates with must-pass checklists (R2–R9).
@@ -258,5 +275,11 @@ Or the Test entry point:
 Test [topic]
 ```
 (e.g., "Test a local bakery ordering page", "Test a fintech expense dashboard")
+
+Or provide your own specification:
+```
+Use this skill to design [your detailed instructions/spec/work]
+```
+(e.g., "Use this skill to design a dashboard for a clinic appointment system. Patients can book, reschedule, and cancel appointments. Doctors can view their daily schedule. Must be WCAG 2.2 AA compliant and mobile-first.")
 
 Read `SKILL.md`, then the agent teaching guide, then references/templates as needed.

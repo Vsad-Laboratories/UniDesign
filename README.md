@@ -8,7 +8,7 @@ A reusable AI-agent skill for designing, critiquing, planning, and implementing 
 
 ## What this skill provides
 
-- **Codified rules with phase gates** — ten rules (R1–R10) and eight must-pass gates (G1–G8). The agent may not proceed past a gate until the gate checklist passes (accessibility, responsiveness, task clarity, visual coherence, interaction, content, feasibility).
+- **Codified rules with phase gates** — eleven rules (R1–R11) and eight must-pass gates (G1–G8). The agent may not proceed past a gate until the gate checklist passes (accessibility, responsiveness, task clarity, visual coherence, interaction, content, feasibility).
 - **Agent teaching guide** — worked examples, few-shot patterns, and explicit "how to work" instructions so the agent learns the skill before applying it.
 - **One-line fast path** — a single task line expands into a full visual direction, token set, layout, and assets.
 - **Variant generation + picker** — exactly three visually distinct variants; the user picks one to refine. No auto-selection.
@@ -18,6 +18,8 @@ A reusable AI-agent skill for designing, critiquing, planning, and implementing 
 - **Industry playbooks** — guidance for fintech, e-commerce, SaaS, healthcare, media, and nonprofit.
 - **Curated reference library** — real, accessible links to design systems, component primitives, and accessibility resources, with request-to-reference mappings.
 - **Implementation handoff** — stack selection, code principles, and a minimal working example (plain HTML/CSS/JS by default).
+- **Test <topic> entry point** — say "Test <topic>" with any topic to build a complete, perfect single-file website example for that topic.
+- **User-provided specification entry point** — give the agent your own detailed instructions, spec, or existing work; the agent designs it professionally under this skill, treating your input as the authoritative brief while still running every gate check.
 
 ## Skill files
 
@@ -41,7 +43,7 @@ A reusable AI-agent skill for designing, critiquing, planning, and implementing 
 
 ## What the skill can and cannot do
 
-**Can:** Produce design briefs, visual variants with rationale, gate-checked specs, design tokens, SVG icons, color palettes, font pairings, Figma-ready specs, minimal working code examples, and implementation handoffs. Teach the agent how to operate via worked examples and few-shot patterns. When a user says "Test <topic>" with any topic, build a complete, perfect single-file website example for that topic.
+**Can:** Produce design briefs, visual variants with rationale, gate-checked specs, design tokens, SVG icons, color palettes, font pairings, Figma-ready specs, minimal working code examples, and implementation handoffs. Teach the agent how to operate via worked examples and few-shot patterns. When a user says "Test <topic>" with any topic, build a complete, perfect single-file website example for that topic. Accept your own detailed specification, instructions, or existing work and design it professionally under the skill's rules and gates.
 
 **Cannot:** Browse live websites (unless given URLs), access private design files (Figma, etc.), run a build or deploy unless the environment provides the tooling, or guarantee WCAG conformance without actual testing. All external links are provided as guidance — the agent must confirm they are reachable before citing them.
 
@@ -71,6 +73,46 @@ Use this skill to design [one-line task], generating 3 variants and assets
 ```
 
 Read `SKILL.md`, then the agent teaching guide (`references/agent-teaching-guide.md`), then references/templates as needed.
+
+## How to use — user guidance
+
+UniDesign works in three modes. Pick the one that fits your situation:
+
+### 1. One-line fast path (quick start)
+Give a single task line and let the agent expand it into variants, assets, and a runnable example.
+
+```
+Use this skill to design a new UI for [industry/product type]
+```
+
+Use this when you want the agent to discover the audience and constraints for you.
+
+### 2. Test <topic> (instant example)
+Build a complete, perfect single-file website example for any topic with no setup.
+
+```
+Test [topic]
+```
+
+Examples: "Test a local bakery ordering page", "Test a fintech expense dashboard", "Test a nonprofit donation page".
+
+Use this when you want a ready-to-open HTML example to evaluate the skill's output.
+
+### 3. Your own specification (recommended for real projects)
+Give the agent your detailed instructions, spec, requirements doc, or existing work. The agent treats your input as the authoritative brief, runs every gate check (accessibility, responsiveness, task clarity, visual coherence), and produces variants, assets, and implementation handoff.
+
+```
+Use this skill to design [your detailed instructions/spec/work]
+```
+
+Example: "Use this skill to design a dashboard for a clinic appointment system. Patients can book, reschedule, and cancel appointments. Doctors can view their daily schedule. Must be WCAG 2.2 AA compliant and mobile-first."
+
+### Tips so you don't get astray
+- **Be specific about constraints:** platform (web/mobile), deadline, brand guidelines, regulatory needs (HIPAA, GDPR), and technical constraints help the agent design correctly.
+- **The agent will ask before coding:** after producing variants, it will show you a picker (A/B/C/hybrid) and ask whether to generate code, export assets only, or stop. It never auto-selects or auto-codes.
+- **Every assumption is labeled:** if the user leaves something out, the agent marks it as an assumption with a date and a validation plan — nothing is presented as fact.
+- **Gates cannot be skipped:** accessibility (WCAG 2.2 AA), responsive behavior, and task clarity are checked on every design, even when you provide a detailed spec.
+- **You pick the variant:** the agent always produces three distinct options and waits for your choice (or an explicit hybrid request).
 
 ## Installation
 
