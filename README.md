@@ -40,6 +40,10 @@ A reusable AI-agent skill for designing, critiquing, planning, and implementing 
 | `templates/design-brief.md` | Brief + assumptions log |
 | `templates/variant-picker.md` | Three-variant presentation + user pick record |
 | `templates/continuation-decision.md` | Implementation go/no-go + stack confirmation |
+| `scripts/fetch_reference.py` | Fetch a reference site and extract design info as JSON |
+| `scripts/validate_links.py` | Validate external links in markdown are reachable |
+| `scripts/generate_tokens.py` | Generate CSS design tokens from a JSON spec |
+| `scripts/check_design_gates.py` | Heuristic check of a design artifact against gates G2–G8 |
 
 ## What the skill can and cannot do
 
@@ -136,8 +140,10 @@ mv UniDesign ~/.agents/skills/
 This is a markdown-based skill; there is no build step, test suite, or linter to run. Before publishing, verify:
 
 - All `references/` and `templates/` links in `SKILL.md` resolve to existing files.
-- External links in `references/curated-references.md` are reachable.
+- External links in `references/curated-references.md` are reachable — run `python scripts/validate_links.py references/curated-references.md`.
 - No placeholder claims, invented metrics, or fabricated links remain.
+
+Script dependencies: `requests`, `beautifulsoup4` — install with `pip install requests beautifulsoup4`.
 
 ## License
 

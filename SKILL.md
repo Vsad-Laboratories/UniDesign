@@ -245,6 +245,17 @@ Output: design brief restated from the user's spec, 3 variants with rationale, g
 - `templates/variant-picker.md` — 3-variant presentation + user pick record.
 - `templates/continuation-decision.md` — Implementation go/no-go + stack confirmation.
 
+## Tools (scripts)
+
+Executable Python utilities the agent can run for actions it cannot do natively:
+
+- `scripts/fetch_reference.py` — Fetch a reference website and extract design-relevant info (title, headings, color mentions, internal/external links) as JSON for citation as inspiration.
+- `scripts/validate_links.py` — Validate that all external links in a markdown file are reachable (run before publishing or citing a reference).
+- `scripts/generate_tokens.py` — Generate CSS design-token custom properties from a JSON token spec.
+- `scripts/check_design_gates.py` — Quick heuristic check of a design artifact against gates G2–G8.
+
+Scripts live in `scripts/`. Run with `python scripts/<name>.py ...`. Dependencies: `requests`, `beautifulsoup4` (install via `pip install requests beautifulsoup4`).
+
 ## Installation
 
 ### Via `npx skills add` (recommended)
