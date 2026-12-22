@@ -27,6 +27,9 @@ structure, or produce design artifacts (briefs, specs, reviews, assets) for any 
 - **Self-correction loop** — critique → revise → re-critique until the gate passes, capped at 3 cycles.
 - **User flow** — variant picker, prototype preview instructions, decision points with options (not just yes/no),
   local dev server, and integrated deployment.
+- **Test <topic> entry point** — when a user says "Test <topic>" with any topic, the agent builds a complete,
+  perfect website example for that topic: brief → 3 variants → gate checks → asset generation → implementation
+  handoff → a single-file, runnable HTML example.
 
 
 **Core philosophy:** Understand the product, users, content, and constraints before choosing a visual direction. Adapt
@@ -191,6 +194,20 @@ The UI is developed. How would you like to proceed?
 ```
 If A, provide exact command and local URL. If B, scan configs and deploy. If C, document and stop.
 
+## Test <topic> entry point — build a perfect website example
+
+When the user says "Test <topic>" with any topic (e.g., "Test a local bakery ordering page", "Test a fintech expense dashboard", "Test a nonprofit donation page"), the agent builds a complete, perfect website example for that topic:
+
+1. **Treat <topic> as the design task.** Run Phase 1 (brief discovery) treating the topic as the goal, inferring audience, primary task, and constraints from the topic name; label inferences as assumptions.
+2. **Generate exactly 3 variants** (rule R10) suited to the topic's industry (use references/industry-playbooks.md).
+3. **Run gate checks** G2–G8 (task clarity, accessibility WCAG 2.2 AA, responsive, visual coherence, interaction/motion, content, feasibility) with max 3 self-correction cycles.
+4. **Present the variant picker** (Phase 7). If the user does not pick within one turn, select the variant that best fits the topic and state the choice explicitly.
+5. **Generate assets** (Phase 9): design tokens (CSS variables), inline SVG icons, color palette, font pairings, Figma-ready specs.
+6. **Produce a single-file, runnable HTML example** that implements the chosen variant using only the generated tokens — zero build step, openable directly in a browser.
+7. **Offer implementation decision** (Phase 8) and local dev/deploy (Phase 10) as optional follow-ups.
+
+Output: the single-file HTML example plus the asset bundle (tokens, icons, palette, specs). The example must open and render correctly with no external dependencies.
+
 ## Using the reference files
 
 - `references/gate-checklist.md` — Codified phase gates with must-pass checklists (R2–R9).
@@ -235,5 +252,11 @@ Or one-line fast path:
 ```
 Use this skill to design [one-line task], generating 3 variants and assets
 ```
+
+Or the Test entry point:
+```
+Test [topic]
+```
+(e.g., "Test a local bakery ordering page", "Test a fintech expense dashboard")
 
 Read `SKILL.md`, then the agent teaching guide, then references/templates as needed.

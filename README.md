@@ -38,11 +38,10 @@ A reusable AI-agent skill for designing, critiquing, planning, and implementing 
 | `templates/design-brief.md` | Brief + assumptions log |
 | `templates/variant-picker.md` | Three-variant presentation + user pick record |
 | `templates/continuation-decision.md` | Implementation go/no-go + stack confirmation |
-| `index.html` | Project website (GitHub Pages ready) |
 
 ## What the skill can and cannot do
 
-**Can:** Produce design briefs, visual variants with rationale, gate-checked specs, design tokens, SVG icons, color palettes, font pairings, Figma-ready specs, minimal working code examples, and implementation handoffs. Teach the agent how to operate via worked examples and few-shot patterns.
+**Can:** Produce design briefs, visual variants with rationale, gate-checked specs, design tokens, SVG icons, color palettes, font pairings, Figma-ready specs, minimal working code examples, and implementation handoffs. Teach the agent how to operate via worked examples and few-shot patterns. When a user says "Test <topic>" with any topic, build a complete, perfect single-file website example for that topic.
 
 **Cannot:** Browse live websites (unless given URLs), access private design files (Figma, etc.), run a build or deploy unless the environment provides the tooling, or guarantee WCAG conformance without actual testing. All external links are provided as guidance — the agent must confirm they are reachable before citing them.
 
@@ -89,10 +88,6 @@ Files are available at `~/.agents/skills/UniDesign/`.
 git clone https://github.com/Vsad-Laboratories/UniDesign.git
 mv UniDesign ~/.agents/skills/
 ```
-
-## Website
-
-A project website is included at `index.html` (GitHub Pages ready) and links to the repository.
 
 ## Validation & checks
 
