@@ -1,43 +1,44 @@
 # Continuation Decision Template
 
-Use this template after the design critique phase (Phase 10) to decide whether to proceed with implementation.
+Use this template after the design critique and variant pick (Phases 6–7) to decide whether to proceed with implementation.
 
-## Project Context
+## Project context
 - **Project name/feature:**
-- **Date of design critique:**
+- **Date of variant pick:**
+- **Chosen variant:** (A / B / C / hybrid)
 - **Decision maker:**
 
-## Decision Prompt
+## Decision prompt
 
-> "Do you want to continue developing the UI according to the produced artifact?"
+> "The [chosen variant] design is ready. How would you like to proceed?
+> [A] Generate implementation code (I'll select the stack)
+> [B] Generate implementation code with a specific stack: __________
+> [C] Export design assets + specs only (no code)
+> [D] Stop here; keep the design artifact"
 
-### Response: Yes □ / No □
+### Response: A / B / C / D
 
-**If Yes:**
-- Confirm technology stack preference:
-  - [ ] Let the agent select based on the technology evaluation checklist (references/code-principles.md)
-  - [ ] Specify stack: ________________________________
-- Confirm you have read and agree to the code writing principles (references/code-principles.md)
+**If A or B:**
+- Technology stack selected: ________________________________
+- Stack justification (one paragraph, referencing at least 2 criteria from references/code-principles.md):
+  _______________________________________________________________________________
+  _______________________________________________________________________________
+- Confirm you have read and agree to the code writing principles (references/code-principles.md): [ ] Yes
 
-**If No:**
+**If C:**
+- Assets to export: [ ] design-tokens.css [ ] color-palette.md [ ] icons.svg [ ] font-pairings.md [ ] figma-specs.md [ ] index.html example
+
+**If D:**
 - [ ] Revise the design artifact
 - [ ] Pause the project
 - [ ] Terminate the design effort
 - [ ] Other (specify): ________________________________
 
-## Stack Justification (to be filled if Yes)
-
-One-paragraph justification for the chosen technology stack, referencing at least 2 criteria from the evaluation checklist:
-
-_______________________________________________________________________________
-_______________________________________________________________________________
-_______________________________________________________________________________
-
-## Code Principles Agreement
+## Code principles agreement
 
 - [ ] I have read and agree to the code writing principles in references/code-principles.md
 - [ ] I understand that code must maintain design intent, accessibility, responsive behavior, and motion standards as documented
 
 ---
 
-**Agent note**: Do not proceed to implementation (Phase 11.2) until this template is completed and the user has confirmed yes with stack approval.
+**Agent note:** Do not proceed to implementation (Phase 9) until this template is completed and the user has confirmed their choice.

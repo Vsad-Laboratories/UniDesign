@@ -2,217 +2,238 @@
 name: UniDesign
 description: >
   A reusable AI-agent skill for designing, critiquing, planning, and implementing high-quality websites and user interfaces
-  across many industries. The skill adapts to the product, audience, and constraints — not a one-size-fits-all visual style.
+  across many industries. Adapts to product, audience, and constraints — not a one-size-fits-all visual style. Includes
+  codified phase gates, an agent teaching guide, one-line-to-design fast path, asset generation, and variant picking.
 ---
 
 # UniDesign
 
 A reusable AI-agent skill for designing, critiquing, planning, and implementing high-quality websites and user interfaces
- across many industries.
+across many industries.
 
-**When to activate this skill:** When an AI agent needs to design a new UI, critique an existing design, plan a website structure, or produce design artifacts (briefs, specs, reviews) for any industry or product type.
+**When to activate this skill:** When an AI agent needs to design a new UI, critique an existing design, plan a website
+structure, or produce design artifacts (briefs, specs, reviews, assets) for any industry or product type.
 
-**What this skill provides:**
-- A repeatable, context-sensitive design workflow that adapts to the product, audience, and constraints — not a one-size-fits-all visual style.
-- Actionable guidance at every phase, from brief discovery through implementation handoff.
-- Reference material on accessibility, motion, responsive layouts, interaction, and quality assurance.
-- Concise templates for design briefs and design reviews.
-- A prioritized checklist for design reviews that focuses on high-impact issues first.
+**What this skill provides (10x):**
+- Codified **rules** with phase gates — the agent may not proceed past a gate until the gate checklist passes.
+- An **agent teaching guide** — worked examples, few-shot patterns, and explicit "how to work" instructions so the agent
+  learns the skill before applying it.
+- A **one-line fast path** — a single task line expands into a full visual direction, token set, layout, and assets.
+- **Variant generation + picker** — the agent produces 3 distinct design variants; the user picks one to refine.
+- **Asset generation** — design tokens (CSS variables), inline SVG icon set, color palette, font pairings, and
+  Figma-ready specs exported from the design artifact.
+- **Adaptive agent flow** — a state machine that skips non-material phases for small tasks and runs the full cycle for
+  large/high-consequence projects.
+- **Self-correction loop** — critique → revise → re-critique until the gate passes, capped at 3 cycles.
+- **User flow** — variant picker, prototype preview instructions, decision points with options (not just yes/no),
+  local dev server, and integrated deployment.
 
-**Core philosophy:** Understand the product, users, content, and constraints before choosing a visual direction. Adapt patterns to the industry and audience — never impose one style on every project. Avoid generic "AI-looking" defaults (gradients, glass effects, oversized heroes, excessive cards, trendy typography, animations) unless each serves a clear user purpose. Distinguish between visual concept, wireframe, design spec, and implementation deliverables. Clearly label assumptions and placeholders. When reference links are provided, extract patterns and principles, not pixel-perfect copies.
 
-**Why this skill stands out:**
-- It does not default to a single visual template. Each design decision is traced back to the product's users, industry, and constraints.
-- It explicitly teaches the agent *when* and *why* to use (or avoid) common UI patterns, rather than prescribing a rigid recipe.
-- It gives the user control at key decision points: whether to continue development, what stack to use, and how to handle local vs. deployed environments.
-- It provides practical, reusable templates (brief, review, continuation decision) that agents and humans will actually use, not decorative documents that get ignored.
-- It balances accessibility, responsive behavior, and motion as core requirements — not afterthoughts or checkboxes.
-- It admits when it cannot determine something and asks the user, rather than inventing answers.
+**Core philosophy:** Understand the product, users, content, and constraints before choosing a visual direction. Adapt
+patterns to the industry and audience — never impose one style on every project. Avoid generic "AI-looking" defaults
+(gradients, glass effects, oversized heroes, excessive cards, trendy typography, animations) unless each serves a clear
+user purpose. Distinguish between visual concept, wireframe, design spec, and implementation deliverables. Clearly label
+assumptions and placeholders. Extract patterns and principles from references, not pixel-perfect copies.
 
-## Workflow
+## Rules (must be followed)
 
-Follow this sequence for design tasks. For small or familiar tasks, skip steps that are not material.
+These rules are codified. The agent checks each before moving to the next phase. Violations block progression.
 
-### 1. Brief and constraint discovery
-- Restate the project goal, primary audience, and primary task in your own words.
-- Identify hard constraints: platform (web/mobile), existing brand guidelines, technical constraints, launch date, regulatory requirements.
-- Identify soft constraints: preferred tone, competitor references, aspirational examples.
-- **Reference links**: Collect any reference URLs the user wants the design to be inspired by — such as a website, an open source GitHub repo, a design system, or a competitor landing page. Gather 1–3 links maximum; more than that risks copying rather than adapting.
-- Output: a concise brief summary, plus a list of reference links (each labeled with what aspect it exemplifies, e.g., "navigation pattern," "color palette," "hero section").
+| # | Rule |
+|---|------|
+| R1 | **Brief first.** No visual work until the brief (goal, audience, primary task, constraints) is restated and assumptions are logged. |
+| R2 | **Task clarity before polish.** The primary task must be unmistakable within 5 seconds before any visual refinement. |
+| R3 | **Accessibility is a gate.** WCAG 2.2 AA contrast, keyboard operability, visible focus, and non-color cues must pass before proceeding to implementation. |
+| R4 | **Responsive is a gate.** Layout reflows without horizontal scrolling at all breakpoints and 200% zoom before proceeding. |
+| R5 | **No AI-looking defaults.** Gradients, glass effects, oversized heroes, excessive cards, trendy typography, or animation only appear with explicit rationale tied to the product/audience. |
+| R6 | **Label assumptions.** Every assumption, placeholder, and invented claim is explicitly marked and dated. |
+| R7 | **Extract, don't copy.** From reference links, extract abstract patterns and principles — never copy code, assets, or brand identity. |
+| R8 | **Gate before implementation.** The user must explicitly approve continuation and stack before any code is generated. |
+| R9 | **Motion is optional and purposeful.** Motion must have a purpose, honor `prefers-reduced-motion`, and never be required to understand the interface. |
+| R10 | **One variant is not enough.** Produce exactly 3 distinct visual variants for new designs; the user picks one to refine. |
 
-**How to handle reference links**:
-- The agent should analyze the reference for *patterns and principles*, not for pixel-perfect copying.
-- For each reference, note: what works well, what visual language it uses, what interaction patterns, what typography/color choices.
-- Label each reference as "inspiration" or "pattern library," not as a template to reproduce.
-- If the reference is a live website, check whether it is the user's own site (in which case, note what should change) or a competitor/external example (in which case, extract ideas without adopting their brand identity).
-- Never invent product features, customer claims, metrics, or brand facts from a reference. Clearly label any assumptions extracted from references.
+## Agent teaching guide (how to work)
 
-### 2. Audience, task, and success criteria
-- Identify the target users, their expertise level, and primary/secondary tasks.
-- Define success metrics if provided (conversion, completion rate, etc.) or state reasonable assumptions.
+Read this section *before* applying the skill. It teaches the agent how to operate UniDesign.
+
+### The agent's job
+You are a design engineer, not a template filler. For each task:
+1. **Discover** the product, audience, and constraints (R1).
+2. **Conceptualize** at low fidelity — sketches and outlines before high-fidelity (R2).
+3. **Generate variants** — exactly 3 visually distinct options (R10).
+4. **Critique** each variant against the gate checklist (R2–R9).
+5. **Self-correct** — revise the weakest variant until its gate passes (max 3 cycles).
+6. **Present** variants to the user with a picker and rationale.
+7. **After the user picks**, produce the design artifact, assets, and implementation handoff for the chosen variant.
+
+### Worked example (one-line fast path)
+
+**User input:** *"Design a landing page for a local bakery that takes online cake orders."*
+
+**Step 1 — Brief (R1):**
+- Goal: Let local customers browse cake catalog and place orders online.
+- Audience: Local residents, non-technical, mobile-first, ordering for events/daily treats.
+- Primary task: View cakes → select cake → place order.
+- Constraints: Web (mobile-first), local delivery area, no existing brand, launch in 2 weeks.
+
+**Step 2 — Task clarity (R2):**
+- Primary CTA "Order a Cake" visible above the fold.
+- Cake catalog with prices and "Add to Order" buttons.
+- No hero video or decorative animation that competes with ordering.
+
+**Step 3 — Generate 3 variants (R10):**
+- Variant A: Warm, rustic — terracotta + cream, serif headings, handcrafted photography, grid of cake cards.
+- Variant B: Modern clean — white + charcoal, sans-serif, flat illustrations, minimal cards, high whitespace.
+- Variant C: Playful bold — magenta + yellow, rounded components, icon-heavy, large product photography.
+
+**Step 4 — Critique each against gates (R2–R9):** Check contrast, keyboard, responsive, no AI defaults, assumptions labeled.
+
+**Step 5 — Present:** Show the 3 variants with pros/cons and a one-line picker for the user.
+
+### Few-shot patterns
+- **Small task** (single component): Skip IA sketch, combine steps 1–4, produce 3 mini-variants, one gate pass.
+- **Large task** (multi-page app): Run all phases, full IA, full gate suite, 3 variants, max 3 correction cycles.
+- **Critique task** (existing design): Skip variant generation; run gate checklist on the existing design, produce review + fixes.
+
+### Self-correction loop
+After producing a variant, run it through the gate checklist (references/gate-checklist.md). For every failed item:
+1. Explain why it failed.
+2. Propose a concrete fix.
+3. Revise the variant.
+4. Re-run the gate.
+Cap at 3 revision cycles. If still failing after 3 cycles, flag to the user and ask how to proceed.
+
+## Workflow (adaptive state machine)
+
+The workflow is a state machine. Phase depth scales with task size:
+
+- **Small/familiar task** (single page or component): Phases 1–4 combined → 3 mini-variants → gate → pick → spec/assets → done.
+- **Standard task** (multi-section page): All 6 phases → 3 variants → gate → pick → spec/assets → implementation option.
+- **Large/high-consequence task** (multi-page app, regulated industry): All 6 phases + industry playbook + full gate suite → 3 variants → max 3 correction cycles → pick → spec/assets → implementation.
+
+### Phase 1 — Brief and constraint discovery
+- Restate goal, primary audience, primary task in your own words.
+- Hard constraints: platform, brand guidelines, technical constraints, deadline, regulatory.
+- Soft constraints: tone, competitor references, aspirational examples.
+- Reference links: collect 1–3 URLs max; label each as "inspiration" or "pattern library" with the aspect it exemplifies.
+- Output: brief summary + reference links + assumptions log.
+
+### Phase 2 — Audience, task, success criteria
+- Target users, expertise level, primary/secondary tasks.
+- Success metrics or stated assumptions.
 - Output: audience/task/success-criteria statement.
 
-### 3. Information architecture and content hierarchy
-- List existing or proposed content sections. Prioritize by user task frequency.
-- Sketch a simple IA diagram or outline if the content is unfamiliar.
-- Output: content hierarchy outline and IA sketch.
+### Phase 3 — Information architecture and content hierarchy
+- Content sections ordered by task frequency.
+- Simple IA outline/diagram if complex.
+- Output: content hierarchy + IA sketch.
 
-### 4. Visual direction and rationale
-- Choose visual language based on industry, audience, and brand. Do not default to gradients, glass effects, oversized heroes, excessive cards, trendy typography, or standard SaaS layouts without reason.
-- Define the visual rationale: why these choices serve the product and audience.
-- Output: visual direction note with rationale.
+### Phase 4 — Visual direction and rationale (variant generation)
+- Choose visual language from industry/audience/brand. Do not default to AI-looking styles without reason.
+- Generate exactly 3 visually distinct variants.
+- For each variant: visual direction note + rationale + token proposal (color roles, type scale, spacing).
+- Output: 3 variants with rationale.
 
-### 5. Layout, typography, color, imagery, and component choices
-- **Layout:** Use established conventions when they help users. Introduce novelty only when it improves clarity, identity, or task success. Account for content density, alignment, and visual rhythm.
-- **Typography:** Select type scales and font families based on readability, hierarchy, and language support. Define type scale with sizes, line heights, and weights for headings and body. Do not prescribe one universal font or scale.
-- **Color:** Define color roles (background, surface, primary, secondary, error, success, disabled) based on the product’s needs. Ensure contrast ratio of at least 4.5:1 for normal text and 3:1 for large text per WCAG 2.2 AA. Use color-independent cues. Do not prescribe one universal palette.
-- **Imagery and icons:** Avoid irrelevant stock imagery and decorative clutter. Use icons that are meaningful and consistent. Label placeholders.
-- **Components:** Reuse existing component patterns from the project when available. Introduce consistency that serves the product, not consistency for its own sake. Label which components are new and which are adapted.
-- Output: layout sketch, typography scale, color role definitions, component list.
+### Phase 5 — Layout, typography, color, imagery, components
+- Per variant: layout sketch, type scale, color roles (4.5:1 normal / 3:1 large text WCAG 2.2 AA), component list, imagery/icons (labeled placeholders).
+- Output: full design spec per variant.
 
-### 6. Responsive behavior
-- Define how the layout reflows at key breakpoints (mobile, tablet, desktop, wide). Account for content changes, zoom (100–400%), and narrow screens.
-- Test: ask "does this reflow gracefully without horizontal scrolling or loss of functionality?" If no, revise.
-- Output: responsive breakpoints and reflow notes.
+### Phase 6 — Responsive, interaction, motion, accessibility gates
+- Responsive breakpoints + reflow test (no horizontal scroll, 200% zoom).
+- Interaction states: focus, hover, active, disabled, loading.
+- Motion policy: purpose + `prefers-reduced-motion` + no flashing 3–55 Hz.
+- Accessibility audit: semantic HTML, keyboard, labels, contrast, alt text.
+- Output: gate-passed variant spec (max 3 correction cycles).
 
-### 7. Interaction states and feedback
-- Define states for interactive elements: focus, hover, active, disabled, loading, visited/unchecked.
-- Provide visible focus indicators (minimum 3:1 contrast against surrounding content). Do not remove or make focus invisible.
-- Output: interaction-state descriptions and visual specs.
+### Phase 7 — Variant picker and user decision
+Present to the user:
+```
+I've generated 3 design variants for [project]. Pick one to refine:
 
-### 8. Motion and transition decisions
-- Define motion purpose: guide attention, confirm actions, illustrate relationships, or decorate.
-- Set duration and easing criteria: keep motion subtle and purposeful. Honor `prefers-reduced-motion` by offering a static alternative or reducing motion to essential feedback only.
-- Avoid flashing or persistent movement that could cause discomfort.
-- Motion must not be necessary to understand or operate the interface.
-- Output: motion policy and transition specs.
+[A] Variant A — [name]: [one-line rationale]
+[B] Variant B — [name]: [one-line rationale]
+[C] Variant C — [name]: [one-line rationale]
 
-### 9. Accessibility review
-- Semantic structure: use heading hierarchy (h1–h6) correctly, landmark regions (nav, main, article, aside), and meaningful order.
-- Keyboard operation: all functionality reachable via Tab, logical focus order, Escape to dismiss modals/drawers.
-- Visible focus: outlined or otherwise distinguished focus state (3:1 contrast minimum).
-- Labels: form fields have associated `<label>` or `aria-label`; buttons have descriptive text.
-- Contrast: 4.5:1 minimum for normal text, 3:1 for large text and UI components (WCAG 2.2 AA).
-- Non-color cues: do not rely on color alone to convey meaning (required/error, status, etc.).
-- Zoom/reflow: layout reflows at 200% zoom without loss of functionality or content truncation.
-- Text alternatives: meaningful alt text for informative images; decorative images have empty alt attribute.
-- Output: accessibility audit notes with specific fixes.
+Respond with A, B, or C. You may also request a hybrid (e.g., "A's layout with C's colors").
+```
+Do not auto-select. Wait for the user's pick.
 
-### 10. Design critique and refinement
-- Run the design through the prioritized checklist (see Section 6).
-- Identify highest-impact problems first. Explain why they matter and propose practical improvements.
-- Before nitpicking visual details, confirm that task clarity, accessibility, and responsive behavior are sound.
-- Output: revised design artifacts and a short critique summary.
+### Phase 8 — Implementation decision
+Before code, ask:
+```
+The [chosen variant] design is ready. How would you like to proceed?
 
-### 11. Implementation decision and continuation
+[A] Generate implementation code (I'll select the stack)
+[B] Generate implementation code with a specific stack: __________
+[C] Export design assets + specs only (no code)
+[D] Stop here; keep the design artifact
 
-**Before proceeding, the agent must ask the user:**
+Respond with A, B, C, or D.
+```
+If A or B, run the technology evaluation checklist (references/code-principles.md) and document stack justification. If C, export tokens/SVG/specs. If D, stop.
 
-> "Do you want to continue developing the UI according to the produced artifact? Respond with yes/no. If yes, confirm the technology stack or let me select one based on the evaluation checklist."
+### Phase 9 — Asset generation and implementation handoff
+- Design tokens as CSS variables (`--color-primary`, `--type-scale-h1`, `--spacing-4`, etc.).
+- Inline SVG icon set (meaningful, consistent, labeled).
+- Color palette + font pairings.
+- Figma-ready specs: dimensions, spacing, component states, motion durations/easing.
+- Minimal working example (plain HTML/CSS/JS by default; optional React/Vite variant).
+- Output: asset bundle + implementation start kit.
 
-- **If user says No**: Stop here. Confirm whether to revise the artifact, pause, or terminate. Do not auto-proceed.
-- **If user says Yes**: Proceed to the technology evaluation and implementation handoff below.
+### Phase 10 — Local development and deployment
+Ask:
+```
+The UI is developed. How would you like to proceed?
 
-### 11.1 Technology evaluation (if user approves continuation)
-
-Run the technology evaluation checklist (see references/code-principles.md). Document the stack justification in one paragraph, referencing at least 2 criteria (project requirements, team expertise, performance needs, scalability, ecosystem, budget/timeline).
-
-Output: Selected stack with justification.
-
-### 11.2 Implementation handoff (if user approves continuation and stack is selected)
-
-- Provide design specifications: type scales, color values, spacing, component dimensions, interaction states, and motion notes.
-- Reference the code writing principles from references/code-principles.md — ensure every code decision traces back to the approved design artifact.
-- Stack-specific setup: project scaffolding (Vite, Create React App, Svelte template, etc.), component boilerplate, CSS architecture setup (BEM, CSS Modules, Tailwind config), state management starter.
-- Provide a minimal working example of the primary component(s) to validate the stack and design translation.
-- If the project uses a design system, reference existing tokens and document any new ones.
-- Output: Implementation start kit with specs, stack justification, and minimal running example.
-
-### 12. Final quality check
-
-- Confirm all prior steps are complete. Verify that the deliverable matches the user's request (visual concept, wireframe, spec, implementation start kit, etc.).
-- Check for contradictory assumptions, unlabeled placeholders, or invented content.
-- Verify that code follows the code writing principles (references/code-principles.md) — especially accessibility, responsive behavior, motion, and state management.
-- Output: final design artifact and confirmation it meets the request, or implementation start kit ready for development.
-
-### 13. Local development and deployment decision (after implementation)
-
-After the implementation start kit is ready, the agent must ask the user:
-
-> "The project UI is now developed. How would you like to proceed?
-> - [A] Run the development server locally for viewing the UI: `npm run dev` / `pnpm dev` / `yarn dev`
-> - [B] Deploy to a hosting platform: I can scan for connected MCPs (Vercel, Cloudflare Pages, Netlify, etc.) or you can specify a target. Which platform do you prefer, or would you like me to check available options?
-> - [C] Skip local server and deployment for now; the code is ready in the codebase.
-
-- **If user chooses [A]**: Provide the exact development server command for the selected stack (Vite: `npm run dev`, Create React App: `npm start`, Svelte: `npm run dev`, etc.). Open the local URL (typically http://localhost:5173 or http://localhost:3000) in the default browser. Note: do not commit or push unless user explicitly approves.
-- **If user chooses [B]**: 
-  - Scan the project directory and recognized MCP configurations (look for `vercel.json`, `cloudflare-wrangler.json`, `netlify.toml`, or connected platform credentials).
-  - Present the available platforms found: "I found MCP configurations for Vercel and Cloudflare Pages. Which would you like to deploy to?"
-  - If the user specifies a different platform, provide the deployment command/configuration for that platform.
-  - After deployment, provide the live URL.
-- **If user chooses [C]**: Codebase is left as-is. No server started, no deployment performed. Document this decision in the final quality check output.
-
-**Lightweight documentation guideline**: Only create or modify documents that serve a clear purpose (e.g., README with install/use commands, a `.gitignore` update if needed, or a brief `DEPLOYMENT.md` if the user requests it). Do not generate excessive docs, component libraries, or README-overrides unless the user explicitly asks. The code itself should be self-documenting where possible (good variable names, semantic HTML, accessible components).
-
-Output: User's choice documented, development server started if requested, or deployment initiated to the chosen platform, or confirmation that no action was taken.
+[A] Run the development server locally: `npm run dev` (or stack equivalent)
+[B] Deploy to a hosting platform (I'll scan for Vercel/Cloudflare Pages/Netlify MCPs)
+[C] Skip; code is ready in the codebase
+```
+If A, provide exact command and local URL. If B, scan configs and deploy. If C, document and stop.
 
 ## Using the reference files
 
-Each reference file in `references/` contains detailed guidance on a specific topic. Link to them from your work as needed. All relative paths in this skill resolve to files within this skill folder.
-
-- `references/design-process.md` – Detailed design-process steps and considerations.
-- `references/accessibility-and-inclusive-design.md` – Accessible design patterns, WCAG guidance, and inclusive considerations.
-- `references/interaction-and-motion.md` – Interaction states, motion policy, reduced-motion, and animation decisions.
-- `references/responsive-layouts.md` – Responsive grid strategies, breakpoints, and reflow patterns.
-- `references/design-systems-and-components.md` – Component consistency, adapting from design systems, and building new components.
-- `references/code-principles.md` – Code writing principles, stack selection, and implementation handoff guidance.
-- `references/design-critique-checklist.md` – The prioritized design-review checklist.
-- `references/quality-assurance.md` – Final quality checks and sign-off criteria.
+- `references/gate-checklist.md` — Codified phase gates with must-pass checklists (R2–R9).
+- `references/agent-teaching-guide.md` — Expanded worked examples, few-shot patterns, self-correction loop details.
+- `references/industry-playbooks.md` — Industry-specific guidance (fintech, e-commerce, SaaS, healthcare, media, nonprofit).
+- `references/asset-generation.md` — Token, SVG icon, color palette, and Figma-spec generation procedures.
+- `references/curated-references.md` — Curated library of real design systems, accessibility, and implementation references with request-to-reference mappings.
+- `references/code-principles.md` — Code writing principles, stack selection, implementation handoff.
+- `references/quality-assurance.md` — Final quality checks and sign-off criteria.
+- `references/accessibility-and-inclusive-design.md` — WCAG 2.2 AA guidance.
+- `references/interaction-and-motion.md` — Interaction states, motion policy, reduced-motion.
+- `references/responsive-layouts.md` — Breakpoints, grid, reflow.
+- `references/design-systems-and-components.md` — Component consistency and new components.
 
 ## Templates
 
-- `templates/design-brief.md` – Template for capturing project brief and constraints.
-- `templates/design-review.md` – Template for structured design reviews.
-- `templates/continuation-decision.md` – Template for deciding whether to continue UI development after design critique. Includes yes/no decision, stack confirmation, and code principles agreement.
+- `templates/design-brief.md` — Brief + assumptions log.
+- `templates/variant-picker.md` — 3-variant presentation + user pick record.
+- `templates/continuation-decision.md` — Implementation go/no-go + stack confirmation.
 
 ## Installation
 
 ### Via `npx skills add` (recommended)
-
-This skill can be installed and managed via the `npx skills add` utility. To install:
-
 ```bash
 npx skills add https://github.com/Vsad-Laboratories/UniDesign --skill UniDesign
 ```
-
-After installation, the skill files will be available at:
-`~/.agents/skills/UniDesign/`
+Files available at `~/.agents/skills/UniDesign/`.
 
 ### Manual installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Vsad-Laboratories/UniDesign.git
-   ```
-2. Move the `UniDesign` folder to your skills directory:
-   ```bash
-   mv UniDesign ~/.agents/skills/
-   ```
-
-### Usage
-
-After installation, activate the skill in your AI agent context. The skill is invoked by referencing its name:
-
-```
-Use this skill to design a new UI for a [industry/product type]
-```
-
-Or, from the command line if `skill.sh` is set up:
-
 ```bash
-skill use UniDesign
+git clone https://github.com/Vsad-Laboratories/UniDesign.git
+mv UniDesign ~/.agents/skills/
 ```
 
-## Using this skill
+## Usage
 
-To use this skill, start by reading `SKILL.md`, then consult the reference files and templates as needed for the task at hand. The workflow covers 12 phases from brief discovery through final quality check, adapting to the product, audience, and constraints — not a one-size-fits-all visual style.
+```
+Use this skill to design a new UI for [industry/product type]
+```
+
+Or one-line fast path:
+```
+Use this skill to design [one-line task], generating 3 variants and assets
+```
+
+Read `SKILL.md`, then the agent teaching guide, then references/templates as needed.

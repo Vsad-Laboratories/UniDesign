@@ -1,0 +1,108 @@
+# Gate Checklist
+
+Codified phase gates. The agent may not proceed past a gate until every item in that gate passes. Violations block progression.
+
+## Gate G1 — Brief discovery (must pass before any visual work)
+
+- [ ] Goal restated in agent's own words
+- [ ] Primary audience identified (role, expertise, goals)
+- [ ] Primary task identified (what the user accomplishes)
+- [ ] Hard constraints listed (platform, brand, technical, deadline, regulatory)
+- [ ] Soft constraints listed (tone, references, aspirational examples)
+- [ ] Reference links collected (1–3 max), each labeled "inspiration" or "pattern library" with the aspect it exemplifies
+- [ ] Assumptions logged with validation plan
+- [ ] No visual work started before this gate passes
+
+## Gate G2 — Task clarity (must pass before visual refinement)
+
+- [ ] Primary task unmistakable within 5 seconds of viewing
+- [ ] Secondary tasks distinguishable but not competing
+- [ ] Key information visible without unnecessary scrolling
+- [ ] User can answer "What do I do next?" without guesswork
+- [ ] Primary call-to-action is the most visually prominent interactive element
+- [ ] No decorative element competing with the primary task
+
+## Gate G3 — Accessibility (WCAG 2.2 AA) — must pass before implementation
+
+- [ ] Heading hierarchy correct (h1–h6, no skipped levels)
+- [ ] Landmark regions present (nav, main, article, aside, footer)
+- [ ] Page language declared (`<html lang="...">`)
+- [ ] All functionality operable via keyboard (Tab/Shift+Tab/Enter/Space/Escape)
+- [ ] Logical focus order matching visual layout
+- [ ] Visible focus indicator on every focusable element (3:1 contrast minimum)
+- [ ] Modals/drawers/popups focus-trapped and dismissible with Escape
+- [ ] Form fields have associated `<label>` or `aria-label` (not placeholder-only)
+- [ ] Buttons/links have descriptive text making sense out of context
+- [ ] Contrast: 4.5:1 normal text, 3:1 large text and UI components
+- [ ] Color not the only means of conveying meaning (errors, required, status)
+- [ ] Touch targets minimum 44×44px
+- [ ] Informative images have meaningful alt text; decorative images `alt=""`
+- [ ] Clear, specific error messages indicating problem and fix
+- [ ] Destructive actions confirmed with a clear dialog
+
+## Gate G4 — Responsive behavior — must pass before implementation
+
+- [ ] Layout reflows gracefully at all key breakpoints (mobile/tablet/desktop/wide)
+- [ ] No horizontal scrolling at any breakpoint or 200% zoom
+- [ ] Interactive elements reachable and usable on narrow screens
+- [ ] Content priority shifts appropriately across screen sizes
+- [ ] Images/media use `max-width: 100%; height: auto;`
+- [ ] Fluid typography using `clamp()` where appropriate
+- [ ] Navigation collapses to hamburger/vertical on narrow screens
+- [ ] Tested at 360px, 768px, 1024px, 1440px+ and unusual widths
+
+## Gate G5 — Visual coherence and intentionality — must pass before user presentation
+
+- [ ] Design decisions (typography, color, spacing) have explicit rationale tied to product/audience
+- [ ] No trend-chasing elements without user benefit
+- [ ] No AI-looking defaults without explicit rationale (gradients, glass, oversized heroes, excessive cards, trendy typography, animation)
+- [ ] Component variation intentional and consistent within context
+- [ ] Visual language matches industry, audience expectations, brand positioning
+- [ ] Tone and terminology resonate with target users
+- [ ] Cultural/regional considerations (text direction, date/number formats) considered
+- [ ] Every visual module has a communication job tied to a user task
+
+## Gate G6 — Interaction states and motion
+
+- [ ] All interactive elements have focus, hover, active, disabled, loading states
+- [ ] Hover appropriate for input method (not relied upon by keyboard users)
+- [ ] Loading and error states clear and actionable
+- [ ] Disabled state indicates why element is not interactable
+- [ ] Motion has a purpose (attention, confirmation, relationship, or minimal decoration)
+- [ ] `prefers-reduced-motion` honored (static alternative or <50ms transitions)
+- [ ] No flashing content in 3–55 Hz range
+- [ ] Motion not required to understand or operate the interface
+- [ ] Motion duration appropriate (entrance/exit 150–300ms, hover 150–200ms)
+- [ ] Motion interruptible/dismissible by user action
+
+## Gate G7 — Content quality and factual integrity
+
+- [ ] All copy final or clearly marked as placeholder
+- [ ] No invented facts, metrics, customer claims, or brand facts
+- [ ] Placeholders labeled and dated
+- [ ] Copy length appropriate for audience and context
+- [ ] Assumptions explicitly labeled
+
+## Gate G8 — Implementation feasibility
+
+- [ ] Design specifications complete and accurate (type scale, color values, spacing, component dimensions, states, motion)
+- [ ] Components align with existing design system where one exists
+- [ ] New components documented with purpose, variants, states, accessibility notes
+- [ ] Stack justification references at least 2 evaluation criteria
+- [ ] Project structure and folder convention defined
+- [ ] State management strategy chosen
+- [ ] CSS architecture selected (methodology, variables, theming)
+- [ ] Testing strategy outlined (minimum unit + visual check)
+- [ ] Deployment target identified
+
+## Self-correction loop (max 3 cycles)
+
+1. Run the failing gate checklist on the current variant.
+2. For each failed item: explain why it failed + propose a concrete fix.
+3. Revise the variant.
+4. Re-run the gate.
+5. If still failing after 3 cycles, flag to the user and ask how to proceed.
+
+## How to use
+
+Run gates in order: G1 → G2 → G3 → G4 → G5 → G6 → G7 → G8. Do not skip G3 (accessibility) or G4 (responsive) for large/high-consequence projects. For small tasks, G1–G2 may be combined.

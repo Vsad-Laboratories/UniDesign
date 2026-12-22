@@ -1,6 +1,6 @@
 # Design Brief Template
 
-Use this template to capture the essential information for a design project. Keep answers concise; add detail only when it genuinely helps the design. Mark any assumptions clearly.
+Use this template to capture the essential information for a design project. Keep answers concise; add detail only when it genuinely helps the design. Mark any assumptions clearly with `[Assumption]` and a date.
 
 ## Project overview
 - **Problem statement:** In one or two sentences, what problem are we solving?
@@ -10,7 +10,7 @@ Use this template to capture the essential information for a design project. Kee
 
 ## Product and industry
 - **Product type:** (SaaS, e-commerce, marketplace, dashboard, website, mobile app, etc.)
-- **Industry:** (healthcare, finance, education, media, etc.)
+- **Industry:** (fintech, e-commerce, SaaS, healthcare, media, nonprofit, etc.) → see references/industry-playbooks.md
 - **Competitors or reference examples:** (list 2–3; note what works/doesn't work)
 
 ## Constraints
@@ -25,19 +25,24 @@ Use this template to capture the essential information for a design project. Kee
 - **Secondary metrics:** (if known)
 - **Assumptions about metrics:** (if metrics are proposed but not validated)
 
+## Reference links (optional)
+- Up to 3 URLs the user wants the design to be inspired by.
+- For each link, note what aspect it exemplifies: e.g., "hero section pattern," "navigation style," "color palette," "interaction feedback."
+- Label each as "inspiration" or "pattern library" — do not treat as a template to reproduce.
+- Never invent product features, customer claims, metrics, or brand facts from a reference. Clearly label any assumptions.
+
 ## Notes
 - Any additional context, constraints, or considerations.
 
-## Reference links (optional)
-- up to 3 URLs the user wants the design to be inspired by (e.g., a website, an open source GitHub repo, a design system, a competitor landing page).
-- For each link, briefly note what aspect it exemplifies: e.g., "hero section pattern," "navigation style," "color palette," "interaction feedback."
-- Label each as "inspiration" or "pattern library" — do not treat as a template to reproduce.
-- Never invent product features, customer claims, metrics, or brand facts from a reference. Clearly label any assumptions extracted.
+## Industry playbook applied
+- **Playbook:** (fintech / e-commerce / SaaS / healthcare / media / nonprofit / none)
+- **Guidance followed:** (list the playbook points applied)
+- **Deliberate departures with rationale:** (if any)
 
 ---
 
-**Assumptions log:** Every assumption made during this project should be recorded here, with a plan for validation or resolution before launch.
+## Assumptions log
 
-| Assumption | Reason it was made | Plan for validation/resolution |
-|---|---|---|
-| | | |
+| # | Assumption | Reason it was made | Date | Plan for validation/resolution |
+|---|------------|--------------------|------|-------------------------------|
+| 1 | | | | |
