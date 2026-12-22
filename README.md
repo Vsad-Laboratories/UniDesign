@@ -92,3 +92,47 @@ Use this skill to plan a website structure for a nonprofit, defining information
 
 - Standards and references reviewed: December 2026.
 - Source: W3C/WAI WCAG 2.2, browser compatibility data, industry design-system patterns.
+
+## Installation
+
+### Via `skill.sh` (recommended)
+
+This skill can be downloaded and managed via the `skill.sh` utility. To install:
+
+```bash
+skill install Vsad-Laboratories/UniDesign
+```
+
+Or, to install from the GitHub repository directly:
+
+```bash
+skill install https://github.com/Vsad-Laboratories/UniDesign
+```
+
+After installation, the skill files will be available at:
+`~/.agents/skills/UniDesign/`
+
+### Manual installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Vsad-Laboratories/UniDesign.git
+   ```
+2. Move the `UniDesign` folder to your skills directory:
+   ```bash
+   mv UniDesign ~/.agents/skills/
+   ```
+
+## Invocation Examples
+
+```text
+Use this skill to design a new UI for a fintech dashboard, adapting patterns to financial regulations and analyst workflows.
+```
+
+```text
+Use this skill to critique an existing e-commerce product page, focusing on task clarity, accessibility, and responsive behavior.
+```
+
+```text
+Use this skill to plan a website structure for a nonprofit, defining information architecture and success criteria for donor conversion.
+```

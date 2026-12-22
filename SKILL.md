@@ -116,4 +116,50 @@ Each reference file in `references/` contains detailed guidance on a specific to
 - `templates/design-brief.md` – Template for capturing project brief and constraints.
 - `templates/design-review.md` – Template for structured design reviews.
 
-To use this skill, start by reading `SKILL.md`, then consult the reference files and templates as needed for the task at hand.
+## Installation
+
+### Via `skill.sh` (recommended)
+
+This skill can be downloaded and managed via the `skill.sh` utility. To install:
+
+```bash
+skill install Vsad-Laboratories/UniDesign
+```
+
+Or, to install from the GitHub repository directly:
+
+```bash
+skill install https://github.com/Vsad-Laboratories/UniDesign
+```
+
+After installation, the skill files will be available at:
+`~/.agents/skills/UniDesign/`
+
+### Manual installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Vsad-Laboratories/UniDesign.git
+   ```
+2. Move the `UniDesign` folder to your skills directory:
+   ```bash
+   mv UniDesign ~/.agents/skills/
+   ```
+
+### Usage
+
+After installation, activate the skill in your AI agent context. The skill is invoked by referencing its name:
+
+```
+Use this skill to design a new UI for a [industry/product type]
+```
+
+Or, from the command line if `skill.sh` is set up:
+
+```bash
+skill use UniDesign
+```
+
+## Using this skill
+
+To use this skill, start by reading `SKILL.md`, then consult the reference files and templates as needed for the task at hand. The workflow covers 12 phases from brief discovery through final quality check, adapting to the product, audience, and constraints — not a one-size-fits-all visual style.
