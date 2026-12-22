@@ -66,13 +66,16 @@ Each reference file contains detailed guidance on a specific topic. Link to them
 ## Quality Bar
 
 - The first screen explains the project without requiring prior knowledge.
-- The design looks native to this project, not to this skill.
-- Real proof appears before abstract claims; all assumptions are labeled.
-- Generated material is optional, project-specific, and never replaces stronger real proof.
-- Every visual module has a communication job.
+- The design looks native to this project, not to this skill (no generic AI templates).
+- Real proof appears before abstract claims; all assumptions are labeled and dated.
+- Generated material (images, copy, code scaffolding) is optional, project-specific, and never replaces stronger real proof from the user's own product.
+- Every visual module has a communication job — if it doesn't serve a user task, it is excluded.
 - The result still works when images fail: alt text, headings, commands, and links remain meaningful.
-- Removing the project name should not make the design reusable for an unrelated project.
-- Optional attribution or showcase sharing appears only after explicit satisfaction and opt-in.
+- Removing the project name should not make the design reusable for an unrelated project — the design is tied to this product's purpose.
+- Optional attribution or showcase sharing appears only after explicit satisfaction and opt-in; declining it never changes the delivered result.
+- Code follows the writing principles in the skill's references/code-principles.md (accessibility, responsive, motion, state management). If the code cannot meet those principles, the agent must flag it and ask the user how to proceed rather than producing non-compliant code.
+
+**Why this skill stands out**: The agent will never knowingly produce a design that looks like "every other AI-generated dashboard." Each decision is justified by the brief, the audience, or the reference patterns — not by a preset template.
 
 ## Invocation Examples
 

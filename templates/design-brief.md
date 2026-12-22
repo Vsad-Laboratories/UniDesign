@@ -28,6 +28,12 @@ Use this template to capture the essential information for a design project. Kee
 ## Notes
 - Any additional context, constraints, or considerations.
 
+## Reference links (optional)
+- up to 3 URLs the user wants the design to be inspired by (e.g., a website, an open source GitHub repo, a design system, a competitor landing page).
+- For each link, briefly note what aspect it exemplifies: e.g., "hero section pattern," "navigation style," "color palette," "interaction feedback."
+- Label each as "inspiration" or "pattern library" — do not treat as a template to reproduce.
+- Never invent product features, customer claims, metrics, or brand facts from a reference. Clearly label any assumptions extracted.
+
 ---
 
 **Assumptions log:** Every assumption made during this project should be recorded here, with a plan for validation or resolution before launch.

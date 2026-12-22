@@ -61,7 +61,19 @@ A flexible, context-sensitive design process that adapts to the project size and
 - Run the design through the prioritized checklist (references/design-critique-checklist.md).
 - Address highest-impact problems first.
 
-### 12. Handoff or implementation
+### 12. Reference analysis (if reference links were provided in Phase 1)
+- For each reference link collected during brief discovery, analyze:
+  - **Visual pattern**: Layout, spacing, composition techniques used.
+  - **Typography**: Font families, sizes, line heights, weights used.
+  - **Color palette**: Colors for background, primary, secondary, text and their roles.
+  - **Interaction patterns**: Hover states, focus states, loading feedback, toggle states.
+  - **What to adapt**: Specific techniques or decisions worth borrowing.
+  - **What to discard**: Aspects that don't fit the current product's audience, industry, or constraints.
+- Synthesize into a "reference summary" listing 2–3 key principles/patterns to incorporate, and 2–3 anti-patterns to avoid.
+- **Crucial**: Never copy code, copywritten design assets, or brand elements directly. Extract only abstract patterns and principles. Label all assumptions.
+- Output: a short reference summary (2–3 bullet points of patterns to adapt, 2–3 of anti-patterns to avoid), linked from the brief's reference section.
+
+### 13. Handoff or implementation
 - Prepare specs, assets, and documentation matching the requested deliverable type.
 - Confirm all assumptions are labeled and placeholders are noted.
 

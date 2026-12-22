@@ -19,7 +19,15 @@ A reusable AI-agent skill for designing, critiquing, planning, and implementing 
 - Concise templates for design briefs and design reviews.
 - A prioritized checklist for design reviews that focuses on high-impact issues first.
 
-**Core philosophy:** Understand the product, users, content, and constraints before choosing a visual direction. Adapt patterns to the industry and audience. Avoid generic "AI-looking" designs by default. Distinguish between visual concept, wireframe, design spec, and implementation deliverables. Clearly label assumptions and placeholders.
+**Core philosophy:** Understand the product, users, content, and constraints before choosing a visual direction. Adapt patterns to the industry and audience — never impose one style on every project. Avoid generic "AI-looking" defaults (gradients, glass effects, oversized heroes, excessive cards, trendy typography, animations) unless each serves a clear user purpose. Distinguish between visual concept, wireframe, design spec, and implementation deliverables. Clearly label assumptions and placeholders. When reference links are provided, extract patterns and principles, not pixel-perfect copies.
+
+**Why this skill stands out:**
+- It does not default to a single visual template. Each design decision is traced back to the product's users, industry, and constraints.
+- It explicitly teaches the agent *when* and *why* to use (or avoid) common UI patterns, rather than prescribing a rigid recipe.
+- It gives the user control at key decision points: whether to continue development, what stack to use, and how to handle local vs. deployed environments.
+- It provides practical, reusable templates (brief, review, continuation decision) that agents and humans will actually use, not decorative documents that get ignored.
+- It balances accessibility, responsive behavior, and motion as core requirements — not afterthoughts or checkboxes.
+- It admits when it cannot determine something and asks the user, rather than inventing answers.
 
 ## Workflow
 
@@ -29,7 +37,15 @@ Follow this sequence for design tasks. For small or familiar tasks, skip steps t
 - Restate the project goal, primary audience, and primary task in your own words.
 - Identify hard constraints: platform (web/mobile), existing brand guidelines, technical constraints, launch date, regulatory requirements.
 - Identify soft constraints: preferred tone, competitor references, aspirational examples.
-- Output: a concise brief summary.
+- **Reference links**: Collect any reference URLs the user wants the design to be inspired by — such as a website, an open source GitHub repo, a design system, or a competitor landing page. Gather 1–3 links maximum; more than that risks copying rather than adapting.
+- Output: a concise brief summary, plus a list of reference links (each labeled with what aspect it exemplifies, e.g., "navigation pattern," "color palette," "hero section").
+
+**How to handle reference links**:
+- The agent should analyze the reference for *patterns and principles*, not for pixel-perfect copying.
+- For each reference, note: what works well, what visual language it uses, what interaction patterns, what typography/color choices.
+- Label each reference as "inspiration" or "pattern library," not as a template to reproduce.
+- If the reference is a live website, check whether it is the user's own site (in which case, note what should change) or a competitor/external example (in which case, extract ideas without adopting their brand identity).
+- Never invent product features, customer claims, metrics, or brand facts from a reference. Clearly label any assumptions extracted from references.
 
 ### 2. Audience, task, and success criteria
 - Identify the target users, their expertise level, and primary/secondary tasks.
