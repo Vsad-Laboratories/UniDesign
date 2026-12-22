@@ -119,6 +119,27 @@ Output: Selected stack with justification.
 - Verify that code follows the code writing principles (references/code-principles.md) — especially accessibility, responsive behavior, motion, and state management.
 - Output: final design artifact and confirmation it meets the request, or implementation start kit ready for development.
 
+### 13. Local development and deployment decision (after implementation)
+
+After the implementation start kit is ready, the agent must ask the user:
+
+> "The project UI is now developed. How would you like to proceed?
+> - [A] Run the development server locally for viewing the UI: `npm run dev` / `pnpm dev` / `yarn dev`
+> - [B] Deploy to a hosting platform: I can scan for connected MCPs (Vercel, Cloudflare Pages, Netlify, etc.) or you can specify a target. Which platform do you prefer, or would you like me to check available options?
+> - [C] Skip local server and deployment for now; the code is ready in the codebase.
+
+- **If user chooses [A]**: Provide the exact development server command for the selected stack (Vite: `npm run dev`, Create React App: `npm start`, Svelte: `npm run dev`, etc.). Open the local URL (typically http://localhost:5173 or http://localhost:3000) in the default browser. Note: do not commit or push unless user explicitly approves.
+- **If user chooses [B]**: 
+  - Scan the project directory and recognized MCP configurations (look for `vercel.json`, `cloudflare-wrangler.json`, `netlify.toml`, or connected platform credentials).
+  - Present the available platforms found: "I found MCP configurations for Vercel and Cloudflare Pages. Which would you like to deploy to?"
+  - If the user specifies a different platform, provide the deployment command/configuration for that platform.
+  - After deployment, provide the live URL.
+- **If user chooses [C]**: Codebase is left as-is. No server started, no deployment performed. Document this decision in the final quality check output.
+
+**Lightweight documentation guideline**: Only create or modify documents that serve a clear purpose (e.g., README with install/use commands, a `.gitignore` update if needed, or a brief `DEPLOYMENT.md` if the user requests it). Do not generate excessive docs, component libraries, or README-overrides unless the user explicitly asks. The code itself should be self-documenting where possible (good variable names, semantic HTML, accessible components).
+
+Output: User's choice documented, development server started if requested, or deployment initiated to the chosen platform, or confirmation that no action was taken.
+
 ## Using the reference files
 
 Each reference file in `references/` contains detailed guidance on a specific topic. Link to them from your work as needed. All relative paths in this skill resolve to files within this skill folder.
@@ -129,7 +150,6 @@ Each reference file in `references/` contains detailed guidance on a specific to
 - `references/responsive-layouts.md` – Responsive grid strategies, breakpoints, and reflow patterns.
 - `references/design-systems-and-components.md` – Component consistency, adapting from design systems, and building new components.
 - `references/code-principles.md` – Code writing principles, stack selection, and implementation handoff guidance.
-- `references/design-critique-checklist.md` – The prioritized design-review checklist.
 - `references/design-critique-checklist.md` – The prioritized design-review checklist.
 - `references/quality-assurance.md` – Final quality checks and sign-off criteria.
 
