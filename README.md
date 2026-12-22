@@ -103,7 +103,16 @@ Use this skill to design [your detailed instructions/spec/work]
 
 Example: "Use this skill to design a dashboard for a clinic appointment system. Patients can book, reschedule, and cancel appointments. Doctors can view their daily schedule. Must be WCAG 2.2 AA compliant and mobile-first."
 
-Note: The prompt you give in this mode can be More detailed and customized as much as you want
+Follow up: The prompt you give in this mode can be More detailed and customized as much as you want.
+
+### Note
+
+On the GATE G1, you can see the Brief and Discovery, allow agent to continue with
+```
+Passed.
+```
+
+Or Go with your thinking.
 
 ### Tips so you don't get astray
 - **Be specific about constraints:** platform (web/mobile), deadline, brand guidelines, regulatory needs (HIPAA, GDPR), and technical constraints help the agent design correctly.
