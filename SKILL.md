@@ -118,18 +118,12 @@ Each reference file in `references/` contains detailed guidance on a specific to
 
 ## Installation
 
-### Via `skill.sh` (recommended)
+### Via `npx skills add` (recommended)
 
-This skill can be downloaded and managed via the `skill.sh` utility. To install:
-
-```bash
-skill install Vsad-Laboratories/UniDesign
-```
-
-Or, to install from the GitHub repository directly:
+This skill can be installed and managed via the `npx skills add` utility. To install:
 
 ```bash
-skill install https://github.com/Vsad-Laboratories/UniDesign
+npx skills add https://github.com/Vsad-Laboratories/UniDesign --skill UniDesign
 ```
 
 After installation, the skill files will be available at:
