@@ -33,11 +33,7 @@ def css_value(value):
     return str(value)
 
 
-def generate(tokens, prefix=""):
-    lines = [f":root {{" if not prefix else f":root --{prefix}- {{"] if False else [":root {"]
-    if prefix:
-        lines[0] = f":root --{prefix}- {{"  # not valid CSS; kept simple below
-
+def generate(tokens):
     lines = [":root {"]
     for category, items in tokens.items():
         if not isinstance(items, dict):

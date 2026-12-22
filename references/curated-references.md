@@ -27,7 +27,7 @@ All links are public and do not require authentication.
 
 | Reference | Category | Useful for |
 |-----------|----------|------------|
-| [W3C WAI WCAG 2.2](https://www.w3.org/WAI/WCAG22/) | Accessibility standard | WCAG 2.2 success criteria, conformance levels, understanding documents |
+| [W3C WAI WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/) | Accessibility standard | WCAG 2.2 success criteria, conformance levels, understanding documents |
 | [Web Accessibility Initiative (WAI)](https://www.w3.org/WAI/) | Accessibility program | ARIA authoring practices, accessible design fundamentals |
 | [ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/) | Accessibility patterns | Keyboard behavior, roles, states for common widgets |
 | [The A11Y Project](https://www.a11yproject.com/) | Accessibility resource | Practical accessibility checklist, testing, inclusive design |
@@ -49,7 +49,7 @@ All links are public and do not require authentication.
 |--------------|---------------------|
 | Stripe-like dashboard with Linear-inspired visual theme | [Material Design 3](https://m3.material.io/) (dashboard patterns, color), [Atlassian Design System](https://atlassian.design/) (data tables, enterprise), [Radix UI](https://www.radix-ui.com/) (dialogs, popovers) |
 | E-commerce product page | [Shopify Polaris](https://polaris.shopify.com/) (merchant workflows, empty states), [Material Design 3](https://m3.material.io/) (product cards) |
-| Healthcare patient portal | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/) (touch targets, legibility), [WCAG 2.2](https://www.w3.org/WAI/WCAG22/) (accessibility), [ARIA APG](https://www.w3.org/WAI/ARIA/apg/) (forms) |
+| Healthcare patient portal | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/) (touch targets, legibility), [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/) (accessibility), [ARIA APG](https://www.w3.org/WAI/ARIA/apg/) (forms) |
 | SaaS marketing site | [Material Design 3](https://m3.material.io/) (motion, typography), [MDN](https://developer.mozilla.org/) (semantic HTML) |
 | Nonprofit donation page | [Shopify Polaris](https://polaris.shopify.com/) (forms, empty states), [WebAIM](https://webaim.org/) (accessibility) |
 | Complex data table | [Atlassian Design System](https://atlassian.design/) (tables, pagination), [ARIA APG](https://www.w3.org/WAI/ARIA/apg/) (grid/table roles) |
