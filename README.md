@@ -51,6 +51,16 @@ implement a high-quality interface for any industry or product type.
 | `templates/design-brief.md`, `templates/variant-picker.md`, `templates/continuation-decision.md` | Supporting templates |
 | `scripts/check_design_gates.py` | Gate + anti-slop checker for DESIGN.md |
 
+## UniDesign in Action: TesAgent
+
+This demo website was created in a single pass using the UniDesign skill and the prompt below.
+
+> Design a professional, minimalist website for **TesAgent**, a CLI coding AI agent. Present its features, free models, supported providers, and other key capabilities in a clear, compelling way. Use polished animations where they enhance the experience. Take visual inspiration from OpenCode and Ponytail, but create an original design.
+
+> **Tip:** You can mention the UniDesign skill anywhere in your prompt.
+
+**View the live website:** [tesagent-demo.vercel.app](https://tesagent-demo.vercel.app)
+
 ## Usage
 
 ```
