@@ -55,7 +55,7 @@ implement a high-quality interface for any industry or product type.
 
 This demo website was created in a single pass using the UniDesign skill and the prompt below.
 
-> Design a professional, minimalist website for **TesAgent**, a CLI coding AI agent. Present its features, free models, supported providers, and other key capabilities in a clear, compelling way. Use polished animations where they enhance the experience. Take visual inspiration from OpenCode and Ponytail, but create an original design.
+> Design a website for **TesAgent**, a CLI coding AI agent. Present its features, free models, supported providers, and other key capabilities. Take visual inspiration from OpenCode and Ponytail.
 
 > **Tip:** You can mention the UniDesign skill anywhere in your prompt.
 
