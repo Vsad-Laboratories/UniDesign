@@ -80,7 +80,7 @@ Examples: `Test a local bakery ordering page`, `Test a fintech expense dashboard
 
 ### Note
 
-On Gate G1, you can see the brief and discovery. To let the agent continue, reply:
+If it stops On Gate G1, and you can see the agent's provided brief and discovery. To let the agent continue, reply:
 
 ```
 Passed.
