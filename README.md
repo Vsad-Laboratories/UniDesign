@@ -1,3 +1,5 @@
+Anti-slop craftsmanship, from brief to production
+
 # UniDesign
 
 A universal design-engineering skill for building next-generation interfaces with studio-level craft — not AI slop,
