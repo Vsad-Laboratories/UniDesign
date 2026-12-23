@@ -7,18 +7,18 @@ description: >
   into a single editable DESIGN.md, then implements it with React + Vite + TypeScript + Tailwind + Motion by default.
   Use for new UIs, redesigns, critiques, design specs, and "Test <topic>" examples.
 metadata:
-  version: "4.0.0"
+  version: "5.0.0"
 ---
 
 # UniDesign
 
-A universal design-engineering skill for building interfaces that look and behave like a real product shipped by a
-capable team — not a static HTML mockup.
+A universal design-engineering skill for building next-generation interfaces with studio-level craft — not AI slop,
+not static HTML mockups, not generic card grids.
 
-**What changed in v4:** The previous version produced single-file static HTML, treated motion as optional, and wrote
-three separate variant files that were abandoned. That is gone. This version builds real, animated, functional
-applications by default, suggests directions **in chat**, and writes **one professional DESIGN.md** for the selected
-direction that you can edit later.
+**What changed in v5:** Added hard anti-slop rules (no neons, no grids everywhere, no glass/glow/gradient clichés),
+a next-generation craft system, a deterministic **one-line → 100+ line DESIGN.md** autopilot contract, and 9 defined
+agent roles with an explicit operating flow. One line of input now yields a complete specification, a real animated
+framework build, and verified results — with no questionnaire.
 
 ## The quality bar (non-negotiable)
 
@@ -59,6 +59,53 @@ no state, and no interaction fails this skill.
 | R10 | **Variants in chat, one DESIGN.md.** Suggest 3 distinct directions **in chat** — never write 3 variant `.md` files or build abandoned variants. The user's selected direction becomes **one** professional, editable `DESIGN.md` for the project. |
 | R11 | **User spec is the source of truth.** Honor the user's detailed instructions over skill defaults; still run every gate. |
 | R12 | **Verify before declaring done.** Run the build, check interactions, check responsive widths, fix failures before reporting. |
+| R13 | **Zero AI slop.** No neons, no grids everywhere, no glass/glow/gradient clichés, no fake social proof, no slop vocabulary, no animation on everything. See `references/anti-slop.md`. |
+| R14 | **One line expands to a full spec.** A single task line auto-expands into a 12-section `DESIGN.md` (100+ lines) and a verified implementation without asking questions. See `references/one-line-expansion.md`. |
+| R15 | **Follow the defined roles.** Operate through the 9 roles in `references/agent-roles.md` in order; do not skip the Art Director, Motion Choreographer, or Critic. |
+
+## Anti-slop rules (hard bans — read `references/anti-slop.md`)
+
+These are not preferences. A design containing them fails Gate G9 and must be revised before delivery.
+
+- **No neons, no cyberpunk glow, no near-black + luminous accent by reflex.** Use one grounded, subject-derived
+  accent on a considered surface.
+- **No grids everywhere.** No dotted/graph-paper/blueprint backgrounds, no card-grid-everything, no repeated
+  3-column feature-card sections, no equal-width boxes for unequal content.
+- **No glassmorphism, floating orbs/blobs/particles, mesh gradients, purple-blue gradients, gradient text, or
+  colored drop-shadow glows.**
+- **No generic hero template** (pill badge + giant gradient headline + two buttons + 3 stat cards + fake logo strip).
+- **No invented social proof** (logos, testimonials, metrics, awards), no lorem ipsum, no hype vocabulary
+  ("revolutionary", "seamless", "next-gen", "elevate", "unlock"), no emoji as UI icons, no stock-photo clichés.
+- **No decorative motion spam:** no fade-up on every section, no parallax on text, no scroll-jacking, no infinite
+  loops without pause.
+
+**Replace with next-generation craft** (`references/next-gen-craft.md`): one focal point per screen, asymmetric
+composition, expressive typography with real contrast, three-role subject-derived color system, depth through
+hairlines and scale, four-layer purposeful motion choreography, one bespoke motif derived from the product, and
+working functional logic.
+
+## One-line autopilot (the 1 → 100 contract)
+
+A single line such as `Test a local bakery ordering page` must expand automatically into a full 100+ line
+`DESIGN.md` and a verified implementation. The exact contract is in `references/one-line-expansion.md`:
+
+```
+one line → parse subject/industry/intent/audience → auto-fill brief + one-line assumptions
+→ 3 anti-slop directions in chat → selected direction (or stated default after one turn)
+→ ONE 12-section DESIGN.md → real animated framework build → build + interaction + responsive verification
+```
+
+Mandatory `DESIGN.md` sections: (1) Direction & Rationale, (2) Product & Task Model, (3) Color System with HEX +
+contrast, (4) Typography with fluid scale, (5) Spacing & Layout, (6) Composition Map, (7) Motion System with
+durations/easings, (8) Components & States, (9) Functional Logic, (10) Content & Voice, (11) Accessibility &
+Responsive, (12) Implementation Plan. Every value is project-specific; generic filler is forbidden.
+
+## Agent roles and flow (read `references/agent-roles.md`)
+
+Operate through 9 defined roles in order: **Brief Architect → Art Director → Design Spec Writer → Design Systems
+Engineer + Motion Choreographer + Product Logic Engineer → Frontend Engineer → Accessibility & Responsive Auditor
+→ Critic & Sign-off**. Each role has explicit inputs, outputs, and a blocking check; do not collapse them into
+"write an HTML file". For small tasks, scale depth without skipping the Art Director, Motion Choreographer, or Critic.
 
 ## Question policy (plain and direct)
 
@@ -135,11 +182,16 @@ Motion defaults to use unless `DESIGN.md` specifies otherwise:
 "When the user says `Test <topic>`" means: build a complete, polished, production-grade website for that topic in a
 real framework — **not** a single-file static HTML page.
 
-1. Treat `<topic>` as the brief; infer audience, primary task, content, and constraints; state assumptions in one line.
-2. Suggest 3 directions in chat; on selection (or after one turn, stating the default plainly), write `DESIGN.md`.
-3. Scaffold React + Vite + TS + Tailwind + Motion, implement the full site with choreographed motion, transitions,
-   and working interactive logic specific to the topic (booking flow, cart, dashboard filters, search, form, etc.).
-4. Run the build, verify desktop + mobile layout and primary interactions, then provide the dev command and URL.
+1. Parse the one line using `references/one-line-expansion.md`: infer industry, audience, primary task, content,
+   and constraints; state assumptions in one plain line. **No questionnaire.**
+2. Run the 9 roles in order (`references/agent-roles.md`). Art Director suggests 3 distinct anti-slop directions in
+   chat; on selection (or after one turn, stating the recommended default plainly), Design Spec Writer produces the
+   **full 12-section `DESIGN.md` (100+ lines)** using `templates/design-md-template.md`.
+3. Scaffold React + Vite + TS + Tailwind + Motion, implement the full spec with four-layer choreographed motion,
+   transitions, one bespoke motif, and working interactive logic specific to the topic (booking flow, cart,
+   dashboard filters, search, form, etc.).
+4. Run the build, `check_design_gates.py DESIGN.md`, Gate G9 anti-slop scan, responsive and interaction checks;
+   fix every failure, then provide the dev command and URL.
 
 ### User-provided specification
 
@@ -154,17 +206,26 @@ concrete issues with fixes, and implement the fixes when asked.
 ## Verification gate (before "done")
 
 - [ ] `npm run build` (or framework equivalent) succeeds with no errors
-- [ ] No dead controls, `href="#"`, or non-functional forms
-- [ ] Entrance choreography, scroll reveals, hover/press states, and view transitions all present
+- [ ] `python scripts/check_design_gates.py DESIGN.md` reports PASS
+- [ ] Gate G9 anti-slop scan clean: no neons, no grids everywhere, no glass/glow/gradient clichés, no fake proof, no slop copy
+- [ ] No dead controls, `href="#"`, or non-functional forms; real state, validation, loading/empty/error states
+- [ ] Four-layer motion present: entrance choreography, scroll reveals, hover/press, view transitions + one signature moment
 - [ ] `prefers-reduced-motion` respected; no content hidden when motion is off
 - [ ] Primary interactive flow tested end-to-end (state changes, validation, feedback)
 - [ ] Keyboard navigation and visible focus on all controls
 - [ ] No horizontal scroll at 360px, 768px, 1024px, 1440px
-- [ ] One `DESIGN.md` exists and matches the implementation; no abandoned variant `.md` files
+- [ ] One `DESIGN.md` with all 12 sections (100+ lines) exists and matches the implementation; no abandoned variant `.md` files
 
-## References
+## References (read in this order for full-power output)
 
-- `references/gate-checklist.md` — Codified gates G1–G8 (updated for craft, motion, and functional logic)
+**Core v5 system (read first):**
+- `references/anti-slop.md` — Hard bans: no neons, no grids everywhere, no glass/glow/gradient clichés, plus positive replacements
+- `references/next-gen-craft.md` — Composition, typography, color, material, motion, and functional polish techniques
+- `references/one-line-expansion.md` — The exact 1-line → 12-section `DESIGN.md` (100+ lines) autopilot contract
+- `references/agent-roles.md` — 9 defined roles, responsibilities, blocking checks, and operating flow
+- `references/gate-checklist.md` — Codified gates G1–G9 (including G9 anti-slop & next-gen craft)
+
+**Supporting references:**
 - `references/agent-teaching-guide.md` — Worked examples and self-correction loop
 - `references/industry-playbooks.md` — Industry-specific visual and interaction guidance
 - `references/asset-generation.md` — Tokens, SVG icons, palettes, Figma-ready specs
@@ -180,14 +241,15 @@ concrete issues with fixes, and implement the fixes when asked.
 
 ## Templates
 
+- `templates/design-md-template.md` — The 12-section, 100+ line `DESIGN.md` structure to fill with project-specific values
 - `templates/design-brief.md` — Brief + assumptions log
-- `templates/variant-picker.md` — In-chat variant suggestion format + selected direction record
+- `templates/variant-picker.md` — In-chat direction suggestion format + selection record
 - `templates/continuation-decision.md` — Stack confirmation and handoff
 
 ## Tools (scripts)
 
 - `scripts/generate_tokens.py` — Generate CSS design tokens from a JSON token spec
-- `scripts/check_design_gates.py` — Heuristic check of a design artifact against gates G2–G8
+- `scripts/check_design_gates.py` — Gate G2–G9 coverage check, 12-section `DESIGN.md` verification, and concrete anti-slop violation detection
 - `scripts/fetch_reference.py` — Fetch a reference site and extract design-relevant info as JSON
 - `scripts/validate_links.py` — Validate external links in a markdown file
 

@@ -1,44 +1,32 @@
-# Continuation Decision Template
+# Stack Decision Record
 
-Use this template after the design critique and variant pick (Phases 6–7) to decide whether to proceed with implementation.
+Use this only when the user overrides the default stack or asks to stop. In normal operation the agent states the
+default in one plain line and proceeds — no approval questionnaire (rule R8, R14).
 
-## Project context
-- **Project name/feature:**
-- **Date of variant pick:**
-- **Chosen variant:** (A / B / C / hybrid)
-- **Decision maker:**
+## Default (no action needed)
 
-## Decision prompt
+```
+Building with React + Vite + TypeScript + Tailwind CSS + Motion.
+Reply "stop" or name another stack to override.
+```
 
-> "The [chosen variant] design is ready. How would you like to proceed?
-> [A] Generate implementation code (I'll select the stack)
-> [B] Generate implementation code with a specific stack: __________
-> [C] Export design assets + specs only (no code)
-> [D] Stop here; keep the design artifact"
+## Override record (only if the user chooses differently)
 
-### Response: A / B / C / D
-
-**If A or B:**
-- Technology stack selected: ________________________________
-- Stack justification (one paragraph, referencing at least 2 criteria from references/code-principles.md):
+- **Project:** ________________
+- **Date:** ________________
+- **Selected stack:** ________________
+- **Reason / user instruction:** ________________
+- **Stack justification** (one paragraph referencing at least 2 criteria from `references/code-principles.md`):
   _______________________________________________________________________________
-  _______________________________________________________________________________
-- Confirm you have read and agree to the code writing principles (references/code-principles.md): [ ] Yes
+- **Motion library for this stack:** ________________ (must still deliver the 4-layer motion system and
+  `prefers-reduced-motion` support)
+- **Assets adapted:** [ ] design-tokens.css [ ] color-palette.md [ ] icons.svg [ ] font-pairings.md [ ] figma-specs.md
 
-**If C:**
-- Assets to export: [ ] design-tokens.css [ ] color-palette.md [ ] icons.svg [ ] font-pairings.md [ ] figma-specs.md [ ] index.html example
+## Stop record (only if the user says "stop")
 
-**If D:**
-- [ ] Revise the design artifact
-- [ ] Pause the project
-- [ ] Terminate the design effort
-- [ ] Other (specify): ________________________________
+- [ ] Save `DESIGN.md` and generated assets
+- [ ] Pause without implementing
+- [ ] Revise `DESIGN.md` before resuming
 
-## Code principles agreement
-
-- [ ] I have read and agree to the code writing principles in references/code-principles.md
-- [ ] I understand that code must maintain design intent, accessibility, responsive behavior, and motion standards as documented
-
----
-
-**Agent note:** Do not proceed to implementation (Phase 9) until this template is completed and the user has confirmed their choice.
+**Agent note:** Do not stop to ask for implementation approval. Proceed unless the user explicitly says "stop" or
+names a different stack.

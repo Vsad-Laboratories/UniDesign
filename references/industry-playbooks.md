@@ -56,9 +56,16 @@ Industry-specific guidance so designs fit the product's audience, regulations, a
 **Gates:** Donation CTA prominent, form accessibility, responsive mobile donations, clear language.
 **Avoid:** Complex navigation, decorative animation, hidden CTAs, invented impact metrics.
 
+## Universal anti-slop rules (apply to every playbook)
+
+Regardless of industry, run `references/anti-slop.md` before proposing directions and before sign-off: no neons,
+no grids everywhere, no glass/glow/gradient clichés, no fake social proof, no hype copy, no animation spam.
+Then apply `references/next-gen-craft.md` to give the project one focal point, a subject-derived accent, expressive
+typography, four-layer motion choreography, and one bespoke motif.
+
 ## How to apply a playbook
 
-1. Identify the industry from the brief (Phase 1).
-2. Read the matching playbook section.
-3. Apply its visual direction, key patterns, and gate notes during variant generation (Phase 4) and gate review (Phase 6).
-4. Document which playbook guidance was followed and any deliberate departures with rationale.
+1. Identify the industry from the brief (Brief Architect role).
+2. Read the matching playbook section and the universal anti-slop rules.
+3. Apply its visual direction, key patterns, and gate notes during direction generation (Art Director) and gate review (Critic).
+4. Document which playbook guidance was followed and any deliberate departures with rationale in `DESIGN.md`.

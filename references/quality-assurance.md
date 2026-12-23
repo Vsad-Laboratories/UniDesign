@@ -40,10 +40,18 @@ Before sign-off, confirm each of the following:
 - [ ] `prefers-reduced-motion` is honored with all content visible.
 - [ ] No flashing content in the 3–55 Hz range.
 
+### Anti-slop and next-generation craft (hard gate G9)
+- [ ] No neons, glowing borders, purple-blue/mesh gradients, gradient text, or glassmorphism by reflex.
+- [ ] No dotted/blueprint grids, no card-grid-everything, no repeated 3-column feature-card sections.
+- [ ] No fake logos/testimonials/metrics, no lorem ipsum, no hype vocabulary, no emoji icons.
+- [ ] No fade-up on every section, parallax on text, scroll-jacking, or uncontrolled decorative loops.
+- [ ] One focal point per screen, deliberate asymmetric composition, subject-derived accent, one bespoke motif.
+
 ### Build and single-spec verification
 - [ ] `npm run build` (or framework equivalent) succeeds with no errors.
 - [ ] Primary interactive flow tested end-to-end.
-- [ ] One `DESIGN.md` exists and matches the implementation; no abandoned variant `.md` files.
+- [ ] One `DESIGN.md` with all 12 sections (100+ lines) exists and matches the implementation; no abandoned variant `.md` files.
+- [ ] `python scripts/check_design_gates.py DESIGN.md` reports PASS.
 
 ### Content is reviewed
 - [ ] All copy is final or clearly marked as placeholder.

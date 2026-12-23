@@ -86,6 +86,7 @@ Codified phase gates. The agent may not proceed past a gate until every item in 
 
 ## Gate G8 — Implementation feasibility
 
+- [ ] One `DESIGN.md` contains all 12 mandatory sections with project-specific values (target 100–160 lines)
 - [ ] Design specifications complete and accurate (type scale, color values, spacing, component dimensions, states, motion)
 - [ ] Components align with existing design system where one exists
 - [ ] New components documented with purpose, variants, states, accessibility notes
@@ -93,8 +94,24 @@ Codified phase gates. The agent may not proceed past a gate until every item in 
 - [ ] Project structure and folder convention defined
 - [ ] State management strategy chosen
 - [ ] CSS architecture selected (methodology, variables, theming)
-- [ ] Testing strategy outlined (minimum unit + visual check)
-- [ ] Deployment target identified
+- [ ] Build succeeds (`npm run build` or equivalent) and primary interactive flow verified
+- [ ] No abandoned variant `.md` files
+
+## Gate G9 — Anti-slop & next-generation craft (hard gate)
+
+- [ ] No neon accents, cyberpunk glow, near-black + luminous accent by reflex, or glowing shadows
+- [ ] No grids everywhere: no dotted/graph-paper/blueprint backgrounds, no card-grid-everything, no repeated 3-column
+      feature-card sections, no equal boxes for unequal content
+- [ ] No glassmorphism by default, no floating orbs/blobs/particles, no mesh/purple-blue gradients, no gradient text
+- [ ] No generic hero template (pill badge + giant gradient headline + two buttons + 3 stat cards + fake logo strip)
+- [ ] No invented social proof, lorem ipsum, hype vocabulary, emoji icons, or stock-photo clichés
+- [ ] No fade-up on every section, parallax on text, scroll-jacking, or uncontrolled decorative loops
+- [ ] One clear focal point per screen, deliberate asymmetric composition, and 30–45% breathing room where editorial
+- [ ] Subject-derived restrained accent with documented rationale; not a random default palette
+- [ ] Expressive typographic pairing with fluid scale, optical tracking, and disciplined weights
+- [ ] One bespoke motif derived from the actual product, used with restraint
+- [ ] Four-layer motion choreography (entrance, scroll, interaction, transitions) + one signature moment
+- [ ] Every control functional; real state, validation, loading/empty/error states
 
 ## Self-correction loop (max 3 cycles)
 
@@ -106,4 +123,5 @@ Codified phase gates. The agent may not proceed past a gate until every item in 
 
 ## How to use
 
-Run gates in order: G1 → G2 → G3 → G4 → G5 → G6 → G7 → G8. Do not skip G3 (accessibility) or G4 (responsive) for large/high-consequence projects. For small tasks, G1–G2 may be combined.
+Run gates in order: G1 → G2 → G3 → G4 → G5 → G6 → G7 → G8 → G9. Do not skip G3 (accessibility), G4 (responsive),
+or G9 (anti-slop) for any project. For small tasks, G1–G2 may be combined.

@@ -14,11 +14,18 @@ A prioritized checklist for reviewing designs. Identify highest-impact problems 
 - [ ] Assumptions about user expertise are documented and reasonable.
 - [ ] Cultural and regional considerations are considered (e.g., text direction, date/number formats).
 
+## Anti-slop and next-generation craft (HIGHEST IMPACT)
+- [ ] No neons, cyberpunk glow, glowing borders, purple-blue gradients, gradient text, or glassmorphism by reflex.
+- [ ] No grids everywhere: no dotted/blueprint backgrounds, no repeated 3-column card grids, no equal boxes for unequal content.
+- [ ] No generic hero template, fake social proof, lorem ipsum, hype vocabulary, emoji icons, or stock-photo clichés.
+- [ ] No fade-up on every section, parallax on text, scroll-jacking, or uncontrolled decorative loops.
+- [ ] One clear focal point per screen, asymmetric composition, deliberate negative space, and a subject-derived accent.
+- [ ] Expressive typographic pairing, four-layer motion choreography, and one bespoke motif from the product.
+
 ## Visual coherence and intentionality (HIGH IMPACT)
 - [ ] Design decisions (typography, color, spacing) have explicit rationale tied to the product and audience.
 - [ ] No "trend-chasing" elements present without a purpose that benefits the user.
 - [ ] Component variation is intentional and consistent within its context.
-- [ ] Avoid generic "AI-looking" defaults (gradients without purpose, glass effects without reason, oversized hero sections without justification).
 
 ## Responsive behavior (HIGH IMPACT)
 - [ ] Layout reflows gracefully at all key breakpoints.

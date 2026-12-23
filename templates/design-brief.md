@@ -1,6 +1,8 @@
 # Design Brief Template
 
-Use this template to capture the essential information for a design project. Keep answers concise; add detail only when it genuinely helps the design. Mark any assumptions clearly with `[Assumption]` and a date.
+Optional supporting template for complex projects. In the one-line autopilot (rule R14), the Brief Architect infers
+these fields automatically and records them in `DESIGN.md` section 2 — do not ask the user to fill this out.
+Keep answers concise; mark any assumptions clearly with `[Assumption]` and a date.
 
 ## Project overview
 - **Problem statement:** In one or two sentences, what problem are we solving?
