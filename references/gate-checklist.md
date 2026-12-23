@@ -51,28 +51,29 @@ Codified phase gates. The agent may not proceed past a gate until every item in 
 - [ ] Navigation collapses to hamburger/vertical on narrow screens
 - [ ] Tested at 360px, 768px, 1024px, 1440px+ and unusual widths
 
-## Gate G5 — Visual coherence and intentionality — must pass before user presentation
+## Gate G5 — Visual coherence and craft — must pass before user presentation
 
-- [ ] Design decisions (typography, color, spacing) have explicit rationale tied to product/audience
-- [ ] No trend-chasing elements without user benefit
-- [ ] No AI-looking defaults without explicit rationale (gradients, glass, oversized heroes, excessive cards, trendy typography, animation)
+- [ ] A named art direction with explicit rationale tied to product/audience
+- [ ] Distinctive typography pairing, deliberate color roles, consistent spacing rhythm, and intentional composition
+- [ ] Not a generic template or flat static layout; visual hierarchy is clear and memorable
 - [ ] Component variation intentional and consistent within context
 - [ ] Visual language matches industry, audience expectations, brand positioning
 - [ ] Tone and terminology resonate with target users
 - [ ] Cultural/regional considerations (text direction, date/number formats) considered
 - [ ] Every visual module has a communication job tied to a user task
 
-## Gate G6 — Interaction states and motion
+## Gate G6 — Interaction states, motion, and functional logic
 
 - [ ] All interactive elements have focus, hover, active, disabled, loading states
+- [ ] Every control is functional — no dead buttons, `href="#"`, or non-submitting forms
+- [ ] Real state and feedback: filtering, validation, modals/drawers, toasts, loading/empty/error states
 - [ ] Hover appropriate for input method (not relied upon by keyboard users)
-- [ ] Loading and error states clear and actionable
-- [ ] Disabled state indicates why element is not interactable
-- [ ] Motion has a purpose (attention, confirmation, relationship, or minimal decoration)
-- [ ] `prefers-reduced-motion` honored (static alternative or <50ms transitions)
+- [ ] Entrance choreography present (staggered hero / first screen)
+- [ ] Scroll-triggered reveals and intentional view/page transitions present
+- [ ] Spring or custom cubic-bezier easing; no raw `linear` or abrupt state swaps
+- [ ] `prefers-reduced-motion` honored (static alternative or <50ms opacity-only, all content visible)
 - [ ] No flashing content in 3–55 Hz range
 - [ ] Motion not required to understand or operate the interface
-- [ ] Motion duration appropriate (entrance/exit 150–300ms, hover 150–200ms)
 - [ ] Motion interruptible/dismissible by user action
 
 ## Gate G7 — Content quality and factual integrity

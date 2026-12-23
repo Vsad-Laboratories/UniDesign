@@ -1,6 +1,25 @@
 # Interaction and Motion
 
-Guidance for interaction states, motion policy, and reduced-motion behavior.
+Guidance for interaction states, choreographed motion, and reduced-motion behavior. Motion is a **required** part of
+the quality bar in UniDesign v4 — a static page with no choreography does not pass.
+
+## Motion stack (default)
+
+- `motion` (Framer Motion) for entrances, scroll reveals, `AnimatePresence` view swaps, spring hover/press, and
+  `useReducedMotion`
+- GSAP + ScrollTrigger for pinned or scroll-linked sequences when the design calls for it
+- Lenis for smooth scrolling only when it serves the design and respects reduced motion
+
+## Choreography requirements
+
+Every implemented page includes all four layers:
+
+| Layer | Requirement | Default |
+|---|---|---|
+| Entrance | First screen animates in once on load with stagger | `opacity 0→1`, `y 24→0`, 0.5–0.7s, `cubic-bezier(0.22, 1, 0.36, 1)` or spring `stiffness 260, damping 26` |
+| Scroll | Sections/cards reveal on entry, not on every scroll tick | `whileInView`, `viewport={{ once: true, amount: 0.2 }}` |
+| Interaction | Hover, press, focus, and state changes respond physically | 150–220ms, lift/scale 1.02, active press 0.98, spring feedback |
+| Transition | Views, modals, drawers, tabs, and route changes animate | `AnimatePresence mode="wait"`, 200–320ms |
 
 ## Interaction states
 
@@ -18,20 +37,19 @@ Define all meaningful states for interactive elements. Document each state with 
 
 ## Motion policy
 
-Motion should have a clear purpose and never be required to understand or operate the interface.
+Motion must be present, purposeful, and never required to understand or operate the interface.
 
 ### When to use motion
 
-- **Guide attention:** subtle directional motion leads the eye to a new or changed element.
-- **Confirm action:** a brief feedback confirms the user's action was received (e.g., button ripple, form submission toast).
-- **Illustrate relationship:** motion shows cause-and-effect between interacting elements (e.g., list reordering, modal entrance).
-- **Decorate:** purely aesthetic motion that does not convey information (use sparingly).
+- **Establish hierarchy:** an entrance sequence guides the eye through the first screen.
+- **Guide attention:** directional motion leads the eye to a new or changed element.
+- **Confirm action:** brief physical feedback confirms the user's action (press, toast, state swap).
+- **Illustrate relationship:** motion shows cause-and-effect between interacting elements (reordering, modal entrance, view transitions).
 
 ### When to avoid motion
 
-- Motion that is purely decorative and adds no functional value.
-- Motion that persists without user interaction (auto-scrolling, infinite marquees without pause control).
-- Flashing or blinking content that could trigger seizures (avoid completely; if unavoidable, keep outside 3–55 Hz range and provide a pause option).
+- Motion that persists without user interaction and cannot be paused (auto-scrolling, infinite marquees).
+- Flashing or blinking content that could trigger seizures (avoid completely; keep outside 3–55 Hz range).
 - Motion that cannot be interrupted or dismissed.
 
 ### Reduced-motion preference
@@ -45,9 +63,9 @@ Motion should have a clear purpose and never be required to understand or operat
 
 ### Duration and easing
 
-- Keep motion subtlety: entrance/exit transitions 150–300ms, hover responses 150–200ms.
-- Use ease-out or cubic-bezier curves that start quickly and settle smoothly.
-- Avoid linear motion; easing conveys natural motion and reduces jarring feel.
+- Entrance/exit 400–700ms, scroll reveals 400–600ms, hover/press 150–220ms, view swaps 200–320ms.
+- Use spring physics or ease-out cubic-bezier curves that start quickly and settle smoothly.
+- Never use `linear` for UI motion; easing conveys natural physical feel.
 
 ### Motion checklist
 

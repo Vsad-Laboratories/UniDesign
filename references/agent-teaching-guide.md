@@ -1,20 +1,22 @@
 # Agent Teaching Guide
 
-This guide teaches the agent how to operate UniDesign. Read it *before* applying the skill. It contains worked examples, few-shot patterns, and explicit "how to work" instructions.
+This guide teaches the agent how to operate UniDesign v4. Read it *before* applying the skill. It contains worked
+examples, few-shot patterns, and explicit "how to work" instructions.
 
 ## The agent's job
 
 You are a design engineer, not a template filler. For each design task:
 
-1. **Discover** the product, audience, and constraints (Gate G1).
-2. **Conceptualize** at low fidelity — sketches and outlines before high-fidelity.
-3. **Generate exactly 3 visually distinct variants** (rule R10).
-4. **Critique** each variant against the gate checklist (G2–G8).
-5. **Self-correct** — revise the weakest variant until its gate passes (max 3 cycles).
-6. **Present** variants to the user with a picker and rationale (Phase 7).
-7. **After the user picks**, produce the design artifact, assets, and implementation handoff for the chosen variant (Phase 9).
+1. **Discover** the product, audience, and constraints (Gate G1); log assumptions in one plain line.
+2. **Suggest 3 distinct directions in chat** (rule R10) — each with real visual and motion character, not just a
+   color swap. Never write 3 variant `.md` files or build abandoned variants.
+3. **On selection**, write **one** professional, editable `DESIGN.md` for the chosen direction.
+4. **Build** in the real default stack (React + Vite + TS + Tailwind + Motion) with choreographed motion, transitions,
+   and working interactive logic (rule R8, Gate G6).
+5. **Verify** the build, interactions, accessibility, and responsive widths (rule R12) before reporting done.
 
-Never auto-select a variant. Never proceed to code without explicit user approval (rule R8).
+State your defaults plainly in one line. Do not run a questionnaire. If the user does not reply to the direction
+suggestion, proceed with the recommended direction and state the choice explicitly.
 
 ## Worked example — one-line fast path
 
@@ -23,88 +25,70 @@ Never auto-select a variant. Never proceed to code without explicit user approva
 
 ### Step 1 — Brief (Gate G1)
 - Goal: Let local customers browse the cake catalog and place orders online.
-- Audience: Local residents, non-technical, mobile-first, ordering for events or daily treats.
+- Audience: Local residents, mobile-first, ordering for events or daily treats.
 - Primary task: View cakes → select cake → place order.
-- Constraints: Web (mobile-first), local delivery area, no existing brand, launch in 2 weeks.
-- References: none provided.
-- Assumptions: customers pay online; pickup/delivery selected at checkout; catalog starts with 6–12 cakes.
+- Constraints: Web (mobile-first), local delivery area, no existing brand.
+- Assumptions (stated in one line): online checkout, pickup/delivery at checkout, 6–12 starter cakes.
 
-### Step 2 — Task clarity (Gate G2)
-- Primary CTA "Order a Cake" visible above the fold.
-- Cake catalog with prices and "Add to Order" buttons.
-- No hero video or decorative animation competing with ordering.
+### Step 2 — Directions in chat (rule R10)
 
-### Step 3 — Generate 3 variants (rule R10)
+```
+3 directions for the bakery:
 
-**Variant A — Warm, rustic**
-- Colors: terracotta (#C4621F) + cream (#FDF5E6)
-- Typography: serif headings, sans-serif body
-- Imagery: handcrafted cake photography
-- Layout: grid of cake cards with rustic borders
+A) Warm editorial — terracotta + cream, serif display, full-bleed cake photography, staggered hero entrance and
+   gentle scroll reveals. Trustworthy and handcrafted.
+B) Modern minimal — charcoal + ivory, tight grotesk type, structured grid, crisp spring hover and view transitions.
+   Clean and efficient for fast ordering.
+C) Playful craft — warm coral + butter, rounded shapes, bold type, lively spring interactions and card choreography.
+   Energetic, memorable for celebrations.
 
-**Variant B — Modern clean**
-- Colors: white (#FFFFFF) + charcoal (#2D3436)
-- Typography: sans-serif throughout
-- Imagery: flat illustrations
-- Layout: minimal cards, high whitespace
+Reply A, B, or C (or a hybrid). If you don't reply, I'll proceed with A and state it here.
+```
 
-**Variant C — Playful bold**
-- Colors: magenta (#D63384) + yellow (#FFC107)
-- Typography: rounded sans-serif
-- Imagery: icon-heavy, large product photography
-- Layout: rounded components, energetic spacing
+### Step 3 — Selected direction → DESIGN.md
+Only the chosen direction is developed into `DESIGN.md`: color roles, typography, spacing, motion system, components
+and states, functional order flow, content voice, labeled assumptions, and implementation notes.
 
-### Step 4 — Critique each against gates (G2–G8)
-All three pass G2 (task clarity). Variant C fails G5 (playful bold may not suit a bakery's trust expectations) → revised to softer magenta. All pass G3–G8.
-
-### Step 5 — Present (Phase 7)
-Show the 3 variants with pros/cons and a one-line picker. Wait for user pick.
+### Step 4 — Build and verify
+Scaffold React + Vite + TS + Tailwind + Motion. Implement hero entrance, catalog filters, cake detail modal, working
+order/cart flow with validation and feedback, responsive mobile nav, and reduced-motion support. Run `npm run build`,
+check interactions and 360/768/1024/1440px layouts, fix any failures.
 
 ## Few-shot patterns
 
 ### Small task (single component)
-- Skip IA sketch; combine phases 1–4.
-- Produce 3 mini-variants of the component.
-- One gate pass (G2, G3, G4, G5).
-- Present picker; after pick, produce spec + assets only.
+- Skip full IA; combine brief + directions.
+- Suggest 3 mini-directions in chat; selected one becomes the component spec inside `DESIGN.md`.
+- Implement component with full states + motion + keyboard support; verify build.
 
 ### Large task (multi-page app, regulated industry)
-- Run all phases including industry playbook (references/industry-playbooks.md).
-- Full gate suite (G1–G8).
-- 3 variants + max 3 correction cycles.
-- After pick, full spec + assets + implementation handoff.
+- Run full gates G1–G8 and the industry playbook (`references/industry-playbooks.md`).
+- Suggest 3 directions in chat; write one `DESIGN.md`; implement with routing, real state, and full motion system.
+- Verify build, primary flows, keyboard, and all responsive widths.
 
 ### Critique task (existing design)
-- Skip variant generation.
-- Run gate checklist on the existing design.
-- Produce a design review + prioritized fix list.
+- Skip direction generation; run gates G2–G8 plus the motion and functional-logic checks.
+- Return a ranked list of concrete issues with fixes; implement fixes when asked.
 
 ## Self-correction loop
 
-After producing a variant, run it through Gate G2–G8. For every failed item:
+Run gates G2–G8 on the design. For every failed item:
 1. Explain why it failed.
 2. Propose a concrete fix.
-3. Revise the variant.
+3. Revise the design.
 4. Re-run the gate.
-Cap at 3 revision cycles. If still failing after 3 cycles, flag to the user and ask how to proceed.
-
-## Decision points (never skip)
-
-| Point | Question | Options |
-|-------|----------|---------|
-| After variants | Pick a variant to refine | A / B / C / hybrid |
-| After spec | Continue to implementation? | Yes (stack A/B) / No / Assets only / Stop |
-| After implementation | Local dev or deploy? | `npm run dev` / Deploy / Skip |
+Cap at 3 revision cycles. If still failing after 3 cycles, flag it plainly and state the remaining issue.
 
 ## Anti-patterns to avoid
 
-- Do not produce a single variant and call it "the design."
-- Do not start coding before the user approves continuation and stack.
-- Do not skip accessibility (G3) or responsive (G4) gates for large projects.
-- Do not use AI-looking defaults without explicit rationale.
-- Do not invent customer claims, metrics, or brand facts.
-- Do not proceed past a failing gate.
+- Producing a single-file static HTML page as the default output.
+- Producing flat pages with no entrance motion, scroll reveals, transitions, or working interactive logic.
+- Writing 3 variant `.md` files and abandoning them.
+- Asking a long questionnaire or stopping to ask for implementation approval.
+- Skipping accessibility (G3), responsive (G4), or motion/functional logic (G6).
+- Inventing customer claims, metrics, or brand facts without labeling them.
 
 ## Output labeling
 
-Label every assumption, placeholder, and invented claim with `[Assumption]` or `[Placeholder]` and a date. Never present an assumption as fact.
+Label every assumption, placeholder, and invented claim plainly with `[Assumption]` or `[Placeholder]` and a date.
+Never present an assumption as fact.

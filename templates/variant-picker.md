@@ -1,61 +1,33 @@
-# Variant Picker Template
+# Variant Picker (in chat → one DESIGN.md)
 
-Use this template after generating 3 design variants (rule R10). Present to the user and record the pick. Never auto-select.
+Use this after the brief (rule R10). **Suggest variants in chat only.** Never write 3 separate variant `.md` files,
+never build abandoned variants, and never auto-select silently without stating the choice.
 
-## Project context
-- **Project name/feature:**
-- **Date:**
-- **Industry playbook applied:**
+## In-chat suggestion format
 
-## Variants generated
+```
+3 directions for [project]:
 
-### Variant A — [name]
-**Visual direction:** [one-line description]
-**Color roles:** [primary, secondary, accent]
-**Typography:** [headings + body]
-**Rationale:** [why this fits the audience/industry]
-**Best for:** [primary use case]
-**Pros:** [2–3 bullets]
-**Cons / trade-offs:** [1–2 bullets]
+A) [name] — [one-line rationale]. [palette] · [typography character] · [composition] · [motion character]
+B) [name] — [one-line rationale]. [palette] · [typography character] · [composition] · [motion character]
+C) [name] — [one-line rationale]. [palette] · [typography character] · [composition] · [motion character]
 
-### Variant B — [name]
-**Visual direction:** [one-line description]
-**Color roles:** [primary, secondary, accent]
-**Typography:** [headings + body]
-**Rationale:** [why this fits the audience/industry]
-**Best for:** [primary use case]
-**Pros:** [2–3 bullets]
-**Cons / trade-offs:** [1–2 bullets]
+Reply A, B, or C (or describe a hybrid). If you don't reply, I'll proceed with [recommended] and state it here.
+```
 
-### Variant C — [name]
-**Visual direction:** [one-line description]
-**Color roles:** [primary, secondary, accent]
-**Typography:** [headings + body]
-**Rationale:** [why this fits the audience/industry]
-**Best for:** [primary use case]
-**Pros:** [2–3 bullets]
-**Cons / trade-offs:** [1–2 bullets]
+Each direction must include a distinct visual language, composition, and motion character — not just three color
+swaps of the same flat layout.
 
-## Gate summary (per variant)
+## Record the selection
 
-| Variant | G2 Task clarity | G3 Accessibility | G4 Responsive | G5 Visual coherence | G6 Interaction/motion | G7 Content | G8 Feasibility |
-|---------|-----------------|------------------|---------------|---------------------|-----------------------|------------|----------------|
-| A | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail |
-| B | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail |
-| C | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail | Pass/Fail |
-
-## User pick (record the response)
-
-> "I've generated 3 design variants for [project]. Pick one to refine:
-> [A] Variant A — [name]: [one-line rationale]
-> [B] Variant B — [name]: [one-line rationale]
-> [C] Variant C — [name]: [one-line rationale]
-> Respond with A, B, or C. You may also request a hybrid (e.g., "A's layout with C's colors")."
-
-- **User response:** A / B / C / hybrid: ________________
-- **Chosen variant:** ________________
+- **Project:** ________________
 - **Date:** ________________
+- **User response:** A / B / C / hybrid / no reply (default stated plainly)
+- **Selected direction:** ________________
+- **Why it fits:** ________________
 
 ## Next step
 
-After the pick, proceed to Phase 8 (implementation decision) for the chosen variant.
+Transform **only the selected direction** into one professional, editable `DESIGN.md` at the project root using the
+sections defined in `SKILL.md` → "Variant selection → DESIGN.md". Then implement that direction in the real default
+stack (React + Vite + TS + Tailwind + Motion) and verify the build and interactions.

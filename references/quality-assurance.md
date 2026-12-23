@@ -32,9 +32,18 @@ Before sign-off, confirm each of the following:
 - [ ] All interactive elements have focus, hover, active, and disabled states.
 - [ ] Loading and error states are present where needed.
 
-### Motion respects user preferences
-- [ ] `prefers-reduced-motion` is honored.
+### Motion and functional logic (mandatory)
+- [ ] Entrance choreography, scroll reveals, hover/press states, and view transitions are implemented.
+- [ ] Easing is spring or custom cubic-bezier, never raw `linear`.
+- [ ] All controls are functional — no dead buttons, `href="#"`, or non-submitting forms.
+- [ ] Real state, validation, loading, empty, and error states are implemented.
+- [ ] `prefers-reduced-motion` is honored with all content visible.
 - [ ] No flashing content in the 3–55 Hz range.
+
+### Build and single-spec verification
+- [ ] `npm run build` (or framework equivalent) succeeds with no errors.
+- [ ] Primary interactive flow tested end-to-end.
+- [ ] One `DESIGN.md` exists and matches the implementation; no abandoned variant `.md` files.
 
 ### Content is reviewed
 - [ ] All copy is final or clearly marked as placeholder.

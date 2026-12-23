@@ -4,7 +4,9 @@ Guidance for AI agents on writing code, selecting technology stacks, and impleme
 
 ## When to Activate This Phase
 
-This phase activates after the design critique phase (Phase 10) has produced a design artifact, and the user or agent decides to proceed with implementation. It should not run automatically — the agent must first ask the user: "Do you want to continue developing the UI according to the produced artifact?"
+This phase activates once `DESIGN.md` is written for the selected direction. The agent proceeds to implementation
+automatically using the default stack (R8) unless the user says "stop" or names a different stack. Do not stop to ask
+for approval — state the chosen stack in one plain line and build.
 
 ## Code Writing Principles
 
@@ -14,11 +16,13 @@ This phase activates after the design critique phase (Phase 10) has produced a d
 - Preserve accessibility, responsive behavior, and interaction states in code.
 
 ### 2. Stack and Technology Selection
-- **Frontend frameworks**: Choose based on project requirements, team expertise, and existing codebase.
-  - React + Vite: SPAs, interactive dashboards, component-heavy UIs
-  - Svelte: Lightweight, minimal boilerplate, rapid prototyping
-  - Vue 3: Balanced, good documentation, gentle learning curve
-  - Plain HTML/CSS/JS: Simple sites, marketing pages, email templates
+- **Default**: React + Vite + TypeScript + Tailwind CSS + `motion` (Framer Motion). Real runnable project, never a
+  single static HTML file unless explicitly requested.
+- **Alternatives** by project requirements, team expertise, and existing codebase:
+  - Next.js: content/SEO-driven sites, full-stack apps, server rendering
+  - SvelteKit: lightweight, minimal boilerplate
+  - Vue 3: balanced, gentle learning curve
+  - Plain HTML/CSS/JS: **only** when the user explicitly asks for it (email templates, embedded snippets)
 - **CSS methodology**: BEM, CSS Modules, or Tailwind CSS — document the choice.
 - **Build tools**: Vite (fast dev server), Create React App (legacy), Turbopack (experimental).
 - **Package managers**: npm (standard), yarn (zero installs, cache), pnpm (disk space efficient).
@@ -54,9 +58,10 @@ This phase activates after the design critique phase (Phase 10) has produced a d
 - No horizontal scroll at any breakpoint.
 
 ### 8. Motion in Code
-- Transition properties: duration, easing, property.
-- Honor `prefers-reduced-motion` media query.
-- Provide static alternatives for reduced-motion users.
+- Implement the full motion system from `DESIGN.md`: entrance stagger, scroll reveals, hover/press, view/modal/drawer
+  transitions using `motion` (`AnimatePresence`, `whileInView`, `useReducedMotion`) or GSAP where specified.
+- Use spring physics or custom cubic-bezier easing; never raw `linear`.
+- Honor `prefers-reduced-motion` media query and `useReducedMotion`; keep all content visible without motion.
 - Never make motion necessary for understanding or operation.
 
 ### 9. Error Handling and Edge Cases
@@ -107,18 +112,14 @@ After deciding to continue, confirm each item before coding starts:
 
 ## How to Use This in the Skill
 
-1. After Phase 10 (Design Critique), the agent should **ask the user**:
-   > "Do you want to continue developing the UI according to the produced artifact? Respond with yes/no, and if yes, confirm the technology stack or let me select one based on the evaluation checklist."
+1. After `DESIGN.md` is written for the selected direction, state the stack in one plain line:
+   > "Building with React + Vite + TypeScript + Tailwind + Motion. Reply 'stop' or name another stack to override."
 
-2. If the user says **yes**:
-   - Run through the Technology Evaluation Checklist
-   - Document the stack justification
-   - Present the Implementation Handoff Checklist
-   - Proceed to code generation with the defined principles
-
-3. If the user says **no**:
-   - Stop and confirm whether to revise the artifact, pause, or terminate.
-   - Do not auto-proceed to implementation.
+2. Proceed immediately with implementation unless told to stop:
+   - Document a one-paragraph stack justification using the Technology Evaluation Checklist
+   - Follow the Implementation Handoff Checklist
+   - Generate code with the defined principles, full motion layer, and working interactive logic
+   - Run the build and verify before reporting done
 
 ## Last Checked
 

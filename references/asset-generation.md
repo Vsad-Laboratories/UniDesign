@@ -146,41 +146,26 @@ Include motion specs:
 | Modal entrance | opacity, transform | 300ms | ease-out | 0ms |
 | Card hover | transform, box-shadow | 200ms | ease-out | 0ms |
 
-## A6 — Minimal working example
+## A6 — Implementation deliverable
 
-Generate a single-file HTML/CSS/JS example (zero build step) implementing the primary component(s) of the chosen variant:
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="design-tokens.css">
-<style>/* component CSS using tokens */</style>
-</head>
-<body>
-<!-- semantic HTML component -->
-<script>/* minimal interactivity */</script>
-</body>
-</html>
-```
+Default to a runnable React + Vite + TypeScript + Tailwind + Motion project implementing the chosen direction from
+`DESIGN.md`, with choreographed motion and working interactive logic. A single-file HTML example is **only** produced
+when the user explicitly asks for one.
 
 **Procedure:**
 1. Use only the generated tokens (no hardcoded values).
-2. Implement all interaction states (focus, hover, active, disabled, loading).
-3. Honor `prefers-reduced-motion`.
-4. Responsive at 360px–1440px+.
-5. Keyboard operable, visible focus.
-6. Provide optional React/Vite variant if the user selected that stack (Phase 8).
+2. Implement all interaction states (focus, hover, active, disabled, loading, error, empty).
+3. Implement the full motion system from `DESIGN.md` (entrance, scroll reveals, hover/press, view transitions).
+4. Honor `prefers-reduced-motion` with all content visible.
+5. Responsive at 360px–1440px+.
+6. Keyboard operable, visible focus, working primary flow.
+7. Run the build and verify before reporting done.
 
 ## Output
 
-Export to a folder named `assets/`:
-- `design-tokens.css`
-- `tokens.md`
-- `color-palette.md`
-- `icons.svg` + component icon examples
-- `font-pairings.md`
-- `figma-specs.md`
-- `index.html` (minimal working example)
-- `README.md` (how to use the assets)
+At the project root:
+- `DESIGN.md` — the single editable design specification for the selected direction
+- `assets/design-tokens.css` — CSS custom properties
+- `assets/tokens.md`, `assets/color-palette.md`, `assets/font-pairings.md`, `assets/figma-specs.md`
+- `assets/icons.svg` + component icon examples
+- Runnable project source (`src/`, `package.json`, config) implementing the design
